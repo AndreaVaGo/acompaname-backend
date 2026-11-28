@@ -14,6 +14,9 @@ public interface MensajeRepository extends JpaRepository<MensajeEntity, Long> {
     // Solo los mensajes nuevos: los que tienen un id mayor que el último que ya se ha visto
     List<MensajeEntity> findBySolicitudIdAndIdGreaterThanOrderByIdAsc(Long solicitudId, Long desdeId);
 
+    // Todos los mensajes que ha escrito una persona, del más antiguo al más reciente (descarga de sus datos, ACOM-267)
+    List<MensajeEntity> findByEmisorIdOrderByIdAsc(Long emisorId);
+
     // Los mensajes de una solicitud que no ha escrito esa persona y que todavía no ha leído
     List<MensajeEntity> findBySolicitudIdAndEmisorIdNotAndLeidoFalse(Long solicitudId, Long usuarioId);
 
