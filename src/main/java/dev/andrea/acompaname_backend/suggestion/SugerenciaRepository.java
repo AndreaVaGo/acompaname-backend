@@ -10,6 +10,9 @@ public interface SugerenciaRepository extends JpaRepository<SugerenciaEntity, Lo
     // Las más recientes primero (si hay empate de fecha, la de id mayor primero)
     List<SugerenciaEntity> findAllByOrderByFechaDescIdDesc();
 
+    // Las sugerencias de una persona, de la más antigua a la más reciente (descarga de sus datos, ACOM-267)
+    List<SugerenciaEntity> findByUsuarioIdOrderByFechaAscIdAsc(Long usuarioId);
+
     // Cuántas se han enviado después de esa fecha
     long countByFechaAfter(LocalDateTime fecha);
 
