@@ -16,6 +16,7 @@ import dev.andrea.acompaname_backend.captcha.VerificadorCaptcha;
 import dev.andrea.acompaname_backend.security.LimitadorDePeticiones;
 import dev.andrea.acompaname_backend.user.dtos.ActualizarContactoDTO;
 import dev.andrea.acompaname_backend.user.dtos.CambiarPasswordDTO;
+import dev.andrea.acompaname_backend.user.dtos.MisDatosDTO;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTORequest;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTOResponse;
 import jakarta.servlet.http.HttpServletRequest;
@@ -74,6 +75,16 @@ public class UsuarioController {
     public ResponseEntity<Void> cerrarSesiones(@PathVariable Long id) {
         service.cerrarSesiones(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // Descarga de todos los datos de la propia cuenta (ACOM-267). El Content-Disposition hace que el navegador
+    // lo guarde como un archivo
+    @GetMapping("{id}/mis-datos")
+    public ResponseEntity<MisDatosDTO> exportarDatos(@PathVariable Long id) {
+        MisDatosDTO datos = service.exportarDatos(id);
+        return ResponseEntity.ok()
+                .header("Content-Disposition", "attachment; filename=\"mis-datos-acompaname.json\"")
+                .body(datos);
     }
 
     @PatchMapping("{id}/contacto")
