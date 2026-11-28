@@ -28,6 +28,7 @@ import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.user.dtos.ActualizarContactoDTO;
 import dev.andrea.acompaname_backend.user.dtos.CambiarPasswordDTO;
+import dev.andrea.acompaname_backend.user.dtos.MisDatosDTO;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTORequest;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTOResponse;
 
@@ -45,11 +46,13 @@ public class UsuarioServiceImplTest {
     private PasswordEncoder passwordEncoder;
     @Mock
     private AnonimizadorDeCuenta anonimizador;
+    @Mock
+    private ExportadorDeDatos exportador;
 
     @BeforeEach
     void setUp() {
         service = new UsuarioServiceImpl(repository, roleRepository, perfilCuidadorRepository, passwordEncoder,
-                anonimizador);
+                anonimizador, exportador);
     }
 
     private RoleEntity crearRolMock() {
@@ -209,6 +212,25 @@ public class UsuarioServiceImplTest {
 
         assertThat(usuarioMock.getSesionesValidasDesde(), is(org.hamcrest.Matchers.notNullValue()));
         verify(repository).save(usuarioMock);
+    }
+
+    // ACOM-267: descargar mis datos
+    @Test
+    void testExportarDatosDelropioUsuarioDelegaEnElExportador() {
+        Authentication auth = new UsernamePasswordAuthenticationToken("juan@test.com", null);
+        SecurityContextHolder.getContext().setAuthentication(auth);
+
+        RoleEntity rol = crearRolMock();
+        UsuarioEntity usuarioMock = new UsuarioEntity(1L, "Juan", "juan@test.com", "600111222", "cifrada",
+                Set.of(rol));
+        when(repository.findById(1L)).thenReturn(Optional.of(usuarioMock));
+        MisDatosDTO esperado = new MisDatosDTO(null, null, null, List.of(), List.of(), List.of(), List.of(),
+                List.of());
+        when(exportador.exportar(usuarioMock)).thenReturn(esperado);
+
+        MisDatosDTO resultado = service.exportarDatos(1L);
+
+        assertThat(resultado, is(equalTo(esperado)));
     }
 
     @Test
