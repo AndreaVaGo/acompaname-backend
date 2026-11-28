@@ -18,6 +18,7 @@ import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.user.dtos.ActualizarContactoDTO;
 import dev.andrea.acompaname_backend.user.dtos.CambiarPasswordDTO;
+import dev.andrea.acompaname_backend.user.dtos.MisDatosDTO;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTORequest;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTOResponse;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionAccesoDenegado;
@@ -34,15 +35,17 @@ public class UsuarioServiceImpl implements UsuarioService {
     private final PerfilCuidadorRepository perfilCuidadorRepository;
     private final PasswordEncoder passwordEncoder;
     private final AnonimizadorDeCuenta anonimizador;
+    private final ExportadorDeDatos exportador;
 
     public UsuarioServiceImpl(UsuarioRepository repository, RoleRepository roleRepository,
             PerfilCuidadorRepository perfilCuidadorRepository, PasswordEncoder passwordEncoder,
-            AnonimizadorDeCuenta anonimizador) {
+            AnonimizadorDeCuenta anonimizador, ExportadorDeDatos exportador) {
         this.repository = repository;
         this.roleRepository = roleRepository;
         this.perfilCuidadorRepository = perfilCuidadorRepository;
         this.passwordEncoder = passwordEncoder;
         this.anonimizador = anonimizador;
+        this.exportador = exportador;
     }
 
     private UsuarioEntity findEntityById(Long id) {
@@ -175,6 +178,14 @@ public class UsuarioServiceImpl implements UsuarioService {
         // Todos los tokens emitidos hasta ahora (en cualquier dispositivo) dejan de valer
         usuario.cerrarSesiones();
         repository.save(usuario);
+    }
+
+    @Transactional(readOnly = true)
+    @Override
+    public MisDatosDTO exportarDatos(Long id) {
+        UsuarioEntity usuario = findEntityById(id);
+        verificarPropietario(usuario);
+        return exportador.exportar(usuario);
     }
 
     @Transactional
