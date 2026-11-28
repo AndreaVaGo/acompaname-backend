@@ -51,6 +51,8 @@ public class UsuarioServiceImplErroresTest {
     private PasswordEncoder passwordEncoder;
     @Mock
     private AnonimizadorDeCuenta anonimizador;
+    @Mock
+    private ExportadorDeDatos exportador;
 
     private UsuarioServiceImpl service;
     private SecurityContext contextoOriginal;
@@ -61,7 +63,7 @@ public class UsuarioServiceImplErroresTest {
         contextoOriginal = SecurityContextHolder.getContext();
         SecurityContextHolder.setContext(SecurityContextHolder.createEmptyContext());
         service = new UsuarioServiceImpl(repository, roleRepository, perfilCuidadorRepository, passwordEncoder,
-                anonimizador);
+                anonimizador, exportador);
     }
 
     @AfterEach
@@ -241,6 +243,16 @@ public class UsuarioServiceImplErroresTest {
 
         assertThrows(UsuarioExceptionAccesoDenegado.class, () -> service.cerrarSesiones(1L));
         verify(repository, never()).save(Mockito.any(UsuarioEntity.class));
+    }
+
+    // ACOM-267: nadie puede descargar los datos de otra persona
+    @Test
+    void testExportarDatosDeOtroUsuarioDaAccesoDenegadoYNoExporta() {
+        loguearComo("intruso@test.com");
+        when(repository.findById(1L)).thenReturn(Optional.of(juan()));
+
+        assertThrows(UsuarioExceptionAccesoDenegado.class, () -> service.exportarDatos(1L));
+        verify(exportador, never()).exportar(Mockito.any(UsuarioEntity.class));
     }
 
     @Test
