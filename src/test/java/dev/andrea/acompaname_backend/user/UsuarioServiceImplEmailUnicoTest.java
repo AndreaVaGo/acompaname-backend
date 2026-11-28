@@ -41,13 +41,15 @@ public class UsuarioServiceImplEmailUnicoTest {
     private PasswordEncoder passwordEncoder;
     @Mock
     private AnonimizadorDeCuenta anonimizador;
+    @Mock
+    private ExportadorDeDatos exportador;
 
     private UsuarioServiceImpl service;
 
     @BeforeEach
     void setUp() {
         service = new UsuarioServiceImpl(repository, roleRepository, perfilCuidadorRepository, passwordEncoder,
-                anonimizador);
+                anonimizador, exportador);
         SecurityContextHolder.getContext()
                 .setAuthentication(new UsernamePasswordAuthenticationToken("a@test.com", null));
     }
