@@ -33,6 +33,7 @@ import dev.andrea.acompaname_backend.security.DemasiadasPeticionesException;
 import dev.andrea.acompaname_backend.security.LimitadorDePeticiones;
 import dev.andrea.acompaname_backend.user.dtos.ActualizarContactoDTO;
 import dev.andrea.acompaname_backend.user.dtos.CambiarPasswordDTO;
+import dev.andrea.acompaname_backend.user.dtos.MisDatosDTO;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTORequest;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTOResponse;
 import tools.jackson.databind.ObjectMapper;
@@ -280,6 +281,23 @@ public class UsuarioControllerTest {
 
         assertThat(response.getStatus(), is(equalTo(204)));
         Mockito.verify(service).cerrarSesiones(1L);
+    }
+
+    // ACOM-267
+    @Test
+    void testExportarDatosDevuelve200ComoArchivoDescargable() throws Exception {
+        MisDatosDTO datos = new MisDatosDTO(null, null, null, java.util.List.of(), java.util.List.of(),
+                java.util.List.of(), java.util.List.of(), java.util.List.of());
+        Mockito.when(service.exportarDatos(1L)).thenReturn(datos);
+
+        MockHttpServletResponse response = mockMvc.perform(get("/api/v1/usuarios/1/mis-datos"))
+                .andReturn()
+                .getResponse();
+
+        assertThat(response.getStatus(), is(equalTo(200)));
+        assertThat(response.getHeader("Content-Disposition"),
+                is(equalTo("attachment; filename=\"mis-datos-acompaname.json\"")));
+        Mockito.verify(service).exportarDatos(1L);
     }
 
     @Test
