@@ -12,6 +12,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -29,6 +32,10 @@ import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
 import dev.andrea.acompaname_backend.passwordreset.PasswordResetTokenRepository;
 import dev.andrea.acompaname_backend.schedule.BloqueOcupadoRepository;
 import dev.andrea.acompaname_backend.schedule.SuscripcionCalendarioRepository;
+import dev.andrea.acompaname_backend.servicerequest.EstadoSolicitud;
+import dev.andrea.acompaname_backend.servicerequest.PersonaCuidada;
+import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
+import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.suggestion.SugerenciaRepository;
 import dev.andrea.acompaname_backend.verificacion.VerificacionRepository;
 
@@ -55,6 +62,8 @@ public class AnonimizadorDeCuentaTest {
     private SuscripcionCalendarioRepository suscripcionCalendarioRepository;
     @Mock
     private PasswordEncoder passwordEncoder;
+    @Mock
+    private SolicitudRepository solicitudRepository;
 
     private AnonimizadorDeCuenta anonimizador;
 
@@ -62,7 +71,7 @@ public class AnonimizadorDeCuentaTest {
     void setUp() {
         anonimizador = new AnonimizadorDeCuenta(usuarioRepository, perfilCuidadorRepository, codigoLoginRepository,
                 tokenRepository, sugerenciaRepository, verificacionRepository, bloqueOcupadoRepository,
-                suscripcionCalendarioRepository, passwordEncoder);
+                suscripcionCalendarioRepository, passwordEncoder, solicitudRepository);
     }
 
     private UsuarioEntity ana() {
@@ -175,6 +184,54 @@ public class AnonimizadorDeCuentaTest {
         verify(verificacionRepository).deleteByCuidadorId(3L);
         verify(bloqueOcupadoRepository).deleteByCuidadorId(3L);
         verify(suscripcionCalendarioRepository).deleteByCuidadorId(3L);
+    }
+
+    @Test
+    void vaciaLosDatosDeLaPersonaCuidadaEnLasSolicitudesDeLaFamilia() {
+        UsuarioEntity usuario = ana();
+        List<PersonaCuidada> personas = new ArrayList<>();
+        personas.add(new PersonaCuidada("Antonio Serrano", 81));
+        SolicitudEntity solicitud = SolicitudEntity.builder()
+                .id(10L)
+                .tipoCuidado("hospitalario")
+                .estado(EstadoSolicitud.COMPLETADA)
+                .fechaCuidado(LocalDate.of(2026, 11, 20))
+                .nombrePaciente("Antonio Serrano")
+                .edadPaciente(81)
+                .direccion("Hospital de Cabueñes, planta 2, habitación 214")
+                .notas("Alergia a la penicilina")
+                .necesidades("movilidad,paliativos")
+                .personas(personas)
+                .familia(usuario)
+                .build();
+        when(solicitudRepository.findByFamiliaId(7L)).thenReturn(List.of(solicitud));
+        when(perfilCuidadorRepository.findByUsuarioEmail("ana@test.com")).thenReturn(Optional.empty());
+        when(passwordEncoder.encode(anyString())).thenReturn("hash-nuevo");
+
+        anonimizador.anonimizar(usuario);
+
+        assertThat(solicitud.getNombrePaciente(), is(equalTo("Persona cuidada")));
+        assertThat(solicitud.getPersonas().get(0).getNombre(), is(equalTo("Persona cuidada")));
+        assertThat(solicitud.getDireccion(), is(nullValue()));
+        assertThat(solicitud.getNotas(), is(nullValue()));
+        assertThat(solicitud.getNecesidades(), is(nullValue()));
+        // Lo que necesita el historial de la otra parte se queda
+        assertThat(solicitud.getTipoCuidado(), is(equalTo("hospitalario")));
+        assertThat(solicitud.getEstado(), is(equalTo(EstadoSolicitud.COMPLETADA)));
+        assertThat(solicitud.getFechaCuidado(), is(equalTo(LocalDate.of(2026, 11, 20))));
+        assertThat(solicitud.getEdadPaciente(), is(equalTo(81)));
+        verify(solicitudRepository).saveAll(List.of(solicitud));
+    }
+
+    @Test
+    void soloVaciaLasSolicitudesQueHizoEsaPersonaComoFamilia() {
+        UsuarioEntity usuario = ana();
+        when(perfilCuidadorRepository.findByUsuarioEmail("ana@test.com")).thenReturn(Optional.empty());
+        when(passwordEncoder.encode(anyString())).thenReturn("hash-nuevo");
+
+        anonimizador.anonimizar(usuario);
+
+        verify(solicitudRepository).findByFamiliaId(7L);
     }
 
     @Test
