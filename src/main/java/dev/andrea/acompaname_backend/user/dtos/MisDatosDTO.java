@@ -44,7 +44,8 @@ public record MisDatosDTO(
     public record Solicitud(Long id, String rol, String tipoCuidado, String estado, LocalDate fechaCuidado,
             LocalDate fechaFin, LocalTime horaInicio, LocalTime horaFin, LocalDateTime fechaCreacion,
             LocalDateTime fechaAceptacion, String nombrePaciente, Integer edadPaciente, String direccion,
-            String notas, String necesidades, List<Persona> personas, List<Fichaje> fichajes) {
+            String notas, String necesidades, List<Persona> personas, List<Fichaje> fichajes,
+            LocalDateTime fechaConsentimiento, String versionConsentimiento) {
     }
 
     public record Persona(String nombre, Integer edad, String grupoEdad) {
