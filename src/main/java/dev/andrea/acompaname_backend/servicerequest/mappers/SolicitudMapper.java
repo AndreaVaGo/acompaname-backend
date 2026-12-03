@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorEntity;
+import dev.andrea.acompaname_backend.servicerequest.ConsentimientoDeSalud;
 import dev.andrea.acompaname_backend.servicerequest.EstadoSolicitud;
 import dev.andrea.acompaname_backend.servicerequest.PersonaCuidada;
 import dev.andrea.acompaname_backend.servicerequest.PersonasDeSolicitud;
@@ -59,6 +60,9 @@ public class SolicitudMapper {
         solicitud.setHoraFin(dto.horaFin());
         solicitud.setEstado(EstadoSolicitud.PENDIENTE);
         solicitud.setFechaCreacion(LocalDateTime.now());
+        // Se guarda cuándo y qué texto aceptó la familia (el servicio ya comprobó que lo aceptó)
+        solicitud.setFechaConsentimiento(solicitud.getFechaCreacion());
+        solicitud.setVersionConsentimiento(ConsentimientoDeSalud.VERSION_ACTUAL);
         solicitud.setFamilia(familia);
         solicitud.setCuidador(cuidador);
         return solicitud;
