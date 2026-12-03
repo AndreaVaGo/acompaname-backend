@@ -35,6 +35,7 @@ import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptio
 import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptionFechaInvalida;
 import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptionGrupoNoAtendido;
 import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptionNotFound;
+import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptionSinConsentimiento;
 import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptionSolapamiento;
 import dev.andrea.acompaname_backend.servicerequest.mappers.SolicitudMapper;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
@@ -178,6 +179,14 @@ public class SolicitudServiceImpl implements SolicitudService {
         return solicitud.getFechaFin();
     }
 
+    // Sin la casilla de consentimiento marcada no se crea la solicitud (datos de la persona cuidada, RGPD art. 9)
+    private void verificarConsentimiento(SolicitudDTORequest dto) {
+        if (!Boolean.TRUE.equals(dto.consentimiento())) {
+            throw new SolicitudExceptionSinConsentimiento(
+                    "Hay que aceptar el tratamiento de los datos de la persona cuidada para enviar la solicitud");
+        }
+    }
+
     // Un cuidador no puede aceptar dos solicitudes cuyas fechas y horas se cruzan
     private void verificarSolapamiento(SolicitudEntity solicitud) {
         Long cuidadorId = solicitud.getCuidador().getId();
@@ -217,6 +226,7 @@ public class SolicitudServiceImpl implements SolicitudService {
     @Transactional
     @Override
     public SolicitudDTOResponse storeEntity(SolicitudDTORequest dto) {
+        verificarConsentimiento(dto);
         verificarFechas(dto);
         UsuarioEntity familia = usuarioRepository.findById(dto.familiaId())
                 .orElseThrow(() -> new UsuarioExceptionNotFound(
