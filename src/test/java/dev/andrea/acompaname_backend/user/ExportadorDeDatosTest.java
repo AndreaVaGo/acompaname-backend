@@ -154,6 +154,30 @@ public class ExportadorDeDatosTest {
         assertThat(s.fichajes().get(0).tipo(), is(equalTo("INICIO")));
     }
 
+    // El consentimiento que dio la familia forma parte de sus datos; la cuidadora no lo recibe
+    @Test
+    void laFamiliaRecibeSuConsentimientoYLaCuidadoraNo() {
+        UsuarioEntity ana = usuario(7L, "Ana", "ana@test.com", "FAMILIA");
+        UsuarioEntity luis = usuario(8L, "Luis", "luis@test.com", "CUIDADOR");
+        PerfilCuidadorEntity perfilLuis = perfil(luis);
+        SolicitudEntity solicitud = solicitud(10L, ana, perfilLuis);
+        solicitud.setFechaConsentimiento(LocalDateTime.of(2026, 12, 1, 9, 30));
+        solicitud.setVersionConsentimiento("2026-12");
+        when(perfilCuidadorRepository.findByUsuarioEmail("ana@test.com")).thenReturn(Optional.empty());
+        when(perfilCuidadorRepository.findByUsuarioEmail("luis@test.com")).thenReturn(Optional.of(perfilLuis));
+        when(solicitudRepository.findByParticipante("ana@test.com")).thenReturn(List.of(solicitud));
+        when(solicitudRepository.findByParticipante("luis@test.com")).thenReturn(List.of(solicitud));
+        when(fichajeRepository.findBySolicitudIdOrderByMomentoAsc(10L)).thenReturn(List.of());
+
+        MisDatosDTO deAna = exportador.exportar(ana);
+        MisDatosDTO deLuis = exportador.exportar(luis);
+
+        assertThat(deAna.solicitudes().get(0).fechaConsentimiento(), is(equalTo(LocalDateTime.of(2026, 12, 1, 9, 30))));
+        assertThat(deAna.solicitudes().get(0).versionConsentimiento(), is(equalTo("2026-12")));
+        assertThat(deLuis.solicitudes().get(0).fechaConsentimiento(), is(nullValue()));
+        assertThat(deLuis.solicitudes().get(0).versionConsentimiento(), is(nullValue()));
+    }
+
     // Los datos del paciente son de la familia: la persona cuidadora no se los lleva en su descarga
     @Test
     void laCuidadoraNoRecibeLosDatosDelPacienteDeLaFamilia() {
