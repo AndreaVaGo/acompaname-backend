@@ -93,6 +93,11 @@ public class SolicitudEntity {
     @Builder.Default
     private List<PersonaCuidada> personas = new ArrayList<>();
 
+    // Consentimiento explícito de la familia para tratar los datos de la persona cuidada (RGPD, art. 9):
+    // cuándo lo dio y qué versión del texto aceptó. Las solicitudes antiguas no lo tienen (null)
+    private LocalDateTime fechaConsentimiento;
+    private String versionConsentimiento;
+
     // Momento exacto en que empieza el cuidado: la fecha con su hora de inicio.
     // Sin hora (solicitudes antiguas) empieza a las 00:00
     public LocalDateTime momentoInicio() {
@@ -127,6 +132,17 @@ public class SolicitudEntity {
     // Si uno acaba justo cuando empieza el otro (12:00 y 12:00) no se cruzan
     public boolean seCruzaCon(LocalDateTime inicio, LocalDateTime fin) {
         return momentoInicio().isBefore(fin) && momentoFin().isAfter(inicio);
+    }
+
+    // Constructor sin el consentimiento, para no romper el código que ya existía
+    public SolicitudEntity(Long id, String tipoCuidado, String nombrePaciente, String notas, Integer edadPaciente,
+            LocalDate fechaCuidado, LocalDate fechaFin, EstadoSolicitud estado, UsuarioEntity familia,
+            PerfilCuidadorEntity cuidador, String necesidades, String direccion, LocalDateTime fechaCreacion,
+            LocalDateTime fechaAceptacion, GrupoEdad grupoEdad, LocalTime horaInicio, LocalTime horaFin,
+            List<PersonaCuidada> personas) {
+        this(id, tipoCuidado, nombrePaciente, notas, edadPaciente, fechaCuidado, fechaFin, estado, familia, cuidador,
+                necesidades, direccion, fechaCreacion, fechaAceptacion, grupoEdad, horaInicio, horaFin, personas,
+                null, null);
     }
 
     // Constructor sin la lista de personas, para no romper el código que ya existía
