@@ -128,6 +128,23 @@ public class SolicitudEntity {
         return personas.size();
     }
 
+    // Nombre que sustituye al de la persona cuidada cuando se borran sus datos
+    public static final String NOMBRE_ANONIMO = "Persona cuidada";
+
+    // Borra los datos de la persona cuidada (RGPD, art. 9) y deja lo que necesita el historial de la otra parte:
+    // fechas, horas, estado, tipo de cuidado, edad y grupo de edad. Se usa al eliminar la cuenta de la familia
+    public void vaciarDatosDelPaciente() {
+        nombrePaciente = NOMBRE_ANONIMO;
+        direccion = null;
+        notas = null;
+        necesidades = null;
+        if (personas != null) {
+            for (PersonaCuidada persona : personas) {
+                persona.setNombre(NOMBRE_ANONIMO);
+            }
+        }
+    }
+
     // Dos cuidados se cruzan si cada uno empieza antes de que acabe el otro.
     // Si uno acaba justo cuando empieza el otro (12:00 y 12:00) no se cruzan
     public boolean seCruzaCon(LocalDateTime inicio, LocalDateTime fin) {

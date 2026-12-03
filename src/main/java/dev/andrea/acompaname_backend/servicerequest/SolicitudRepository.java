@@ -11,6 +11,9 @@ import org.springframework.data.repository.query.Param;
 
 public interface SolicitudRepository extends JpaRepository<SolicitudEntity, Long> {
 
+    // Todas las solicitudes que ha hecho una familia
+    List<SolicitudEntity> findByFamiliaId(Long familiaId);
+
     // Solicitudes en las que participa el usuario, ya sea como familia o como cuidador
     @Query("SELECT s FROM SolicitudEntity s "
             + "WHERE s.familia.email = :email "

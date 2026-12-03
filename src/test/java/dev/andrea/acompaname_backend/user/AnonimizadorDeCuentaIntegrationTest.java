@@ -29,6 +29,7 @@ import dev.andrea.acompaname_backend.passwordreset.PasswordResetTokenRepository;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.servicerequest.EstadoSolicitud;
+import dev.andrea.acompaname_backend.servicerequest.PersonaCuidada;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.suggestion.SugerenciaEntity;
@@ -151,6 +152,29 @@ public class AnonimizadorDeCuentaIntegrationTest extends ContenedorMySqlAplicaci
         SolicitudEntity solicitudDespues = solicitudRepository.findById(solicitud.getId()).orElseThrow();
         assertThat(solicitudDespues.getFamilia().getId(), is(equalTo(familia.getId())));
         assertThat(mensajeRepository.findById(mensaje.getId()).isPresent(), is(true));
+    }
+
+    @Test
+    void anonimizarUnaFamiliaVaciaLosDatosDeLaPersonaCuidadaPeroConservaElHistorial() {
+        solicitud.setNombrePaciente("Antonio Serrano");
+        solicitud.setEdadPaciente(81);
+        solicitud.setNotas("Alergia a la penicilina");
+        solicitud.setNecesidades("movilidad,paliativos");
+        solicitud.setPersonas(new java.util.ArrayList<>(List.of(new PersonaCuidada("Antonio Serrano", 81))));
+        solicitudRepository.save(solicitud);
+
+        anonimizador.anonimizar(usuarioRepository.findById(familia.getId()).orElseThrow());
+
+        SolicitudEntity despues = solicitudRepository.findById(solicitud.getId()).orElseThrow();
+        assertThat(despues.getNombrePaciente(), is(equalTo("Persona cuidada")));
+        assertThat(despues.getPersonas().get(0).getNombre(), is(equalTo("Persona cuidada")));
+        assertThat(despues.getDireccion(), is(nullValue()));
+        assertThat(despues.getNotas(), is(nullValue()));
+        assertThat(despues.getNecesidades(), is(nullValue()));
+        // Lo que necesita la persona cuidadora para su historial sigue ahí
+        assertThat(despues.getTipoCuidado(), is(equalTo("domicilio")));
+        assertThat(despues.getEstado(), is(equalTo(EstadoSolicitud.COMPLETADA)));
+        assertThat(despues.getEdadPaciente(), is(equalTo(81)));
     }
 
     @Test
