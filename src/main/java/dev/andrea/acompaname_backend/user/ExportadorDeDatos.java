@@ -145,7 +145,8 @@ public class ExportadorDeDatos {
                 s.getFechaCreacion(), s.getFechaAceptacion(),
                 esFamilia ? s.getNombrePaciente() : null, esFamilia ? s.getEdadPaciente() : null,
                 esFamilia ? s.getDireccion() : null, esFamilia ? s.getNotas() : null,
-                esFamilia ? s.getNecesidades() : null, personas, fichajes);
+                esFamilia ? s.getNecesidades() : null, personas, fichajes,
+                esFamilia ? s.getFechaConsentimiento() : null, esFamilia ? s.getVersionConsentimiento() : null);
     }
 
     private MisDatosDTO.Valoracion aValoracion(ValoracionEntity v, String rol) {
