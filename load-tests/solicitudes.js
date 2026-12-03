@@ -57,6 +57,8 @@ function cuerpoDeSolicitud(datos) {
     familiaId: datos.familiaId,
     cuidadorId: datos.cuidadorId,
     necesidades: [],
+    // Desde ACOM-274 la solicitud exige el consentimiento explícito de la familia
+    consentimiento: true,
   });
 }
 
