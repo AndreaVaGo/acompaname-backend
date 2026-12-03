@@ -44,10 +44,25 @@ public record SolicitudDTORequest(
                 @NotNull(message = "La hora de fin no puede ser nula") LocalTime horaFin,
 
                 // Personas que reciben el cuidado (entre 1 y 5). Si no llega, se usan nombrePaciente y edadPaciente
-                @Valid @Size(max = 5, message = "No se pueden indicar más de 5 personas a cuidar") List<PersonaCuidadaDTO> personas
+                @Valid @Size(max = 5, message = "No se pueden indicar más de 5 personas a cuidar") List<PersonaCuidadaDTO> personas,
 
-) 
+                // Consentimiento explícito de la familia para tratar los datos de la persona cuidada.
+                // Al crear una solicitud tiene que ser true; si falta o es false, el servicio la rechaza
+                Boolean consentimiento
+
+)
 {
+
+        // Constructor sin el consentimiento. Solo lo usa el código Java que ya existía (sobre todo los tests):
+        // da el consentimiento por hecho. Lo que llega del front por JSON usa el constructor completo,
+        // así que si el front no manda la casilla marcada, el servicio rechaza la solicitud
+        public SolicitudDTORequest(String tipoCuidado, String nombrePaciente, String notas, Integer edadPaciente,
+                        LocalDate fechaCuidado, LocalDate fechaFin, Long familiaId, Long cuidadorId,
+                        List<String> necesidades, String direccion, GrupoEdad grupoEdad, LocalTime horaInicio,
+                        LocalTime horaFin, List<PersonaCuidadaDTO> personas) {
+                this(tipoCuidado, nombrePaciente, notas, edadPaciente, fechaCuidado, fechaFin, familiaId, cuidadorId,
+                                necesidades, direccion, grupoEdad, horaInicio, horaFin, personas, Boolean.TRUE);
+        }
 
         // Constructor sin la lista de personas (forma antigua: una sola persona con nombrePaciente y edadPaciente)
         public SolicitudDTORequest(String tipoCuidado, String nombrePaciente, String notas, Integer edadPaciente,
