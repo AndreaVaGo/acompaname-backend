@@ -251,7 +251,7 @@ public class AdminServiceImpl implements AdminService {
         List<AdminSolicitudDTOResponse> respuesta = new ArrayList<>();
         for (SolicitudEntity solicitud : solicitudes) {
             respuesta.add(new AdminSolicitudDTOResponse(solicitud.getId(), solicitud.getTipoCuidado(),
-                    solicitud.getNombrePaciente(), solicitud.getFechaCuidado(), solicitud.getEstado(),
+                    solicitud.getFechaCuidado(), solicitud.getEstado(),
                     solicitud.getFamilia().getNombre(), solicitud.getCuidador().getUsuario().getNombre()));
         }
         return respuesta;
