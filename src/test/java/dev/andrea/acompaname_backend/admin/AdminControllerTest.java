@@ -195,7 +195,7 @@ public class AdminControllerTest {
     @Test
     void testSolicitudesSinEstadoDevuelveLaLista() throws Exception {
         List<AdminSolicitudDTOResponse> solicitudes = List.of(
-                new AdminSolicitudDTOResponse(1L, "domicilio", "Abuela Rosa", LocalDate.of(2026, 11, 20),
+                new AdminSolicitudDTOResponse(1L, "domicilio", LocalDate.of(2026, 11, 20),
                         EstadoSolicitud.PENDIENTE, "Ana", "Pepe"));
         when(service.solicitudes(null)).thenReturn(solicitudes);
         String json = mapper.writeValueAsString(solicitudes);
@@ -211,7 +211,7 @@ public class AdminControllerTest {
     @Test
     void testSolicitudesConEstadoLoPasaAlServicio() throws Exception {
         List<AdminSolicitudDTOResponse> solicitudes = List.of(
-                new AdminSolicitudDTOResponse(2L, "hospitalario", "Abuelo Juan", LocalDate.of(2026, 11, 21),
+                new AdminSolicitudDTOResponse(2L, "hospitalario", LocalDate.of(2026, 11, 21),
                         EstadoSolicitud.ACEPTADA, "Luis", "Marta"));
         when(service.solicitudes(EstadoSolicitud.ACEPTADA)).thenReturn(solicitudes);
         String json = mapper.writeValueAsString(solicitudes);

@@ -187,7 +187,7 @@ public class AdminServiceImplUsuariosTest {
 
         assertThat(resultado.size(), is(equalTo(2)));
         assertThat(resultado.get(0).id(), is(equalTo(1L)));
-        assertThat(resultado.get(0).nombrePaciente(), is(equalTo("Abuela 1")));
+        assertThat(resultado.get(0).tipoCuidado(), is(equalTo("domicilio")));
         assertThat(resultado.get(0).estado(), is(equalTo(EstadoSolicitud.PENDIENTE)));
         assertThat(resultado.get(0).nombreFamilia(), is(equalTo("Ana")));
         assertThat(resultado.get(0).nombreCuidador(), is(equalTo("Pepe")));
