@@ -1,9 +1,11 @@
 package dev.andrea.acompaname_backend.user.mappers;
 
+import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import dev.andrea.acompaname_backend.role.RoleEntity;
+import dev.andrea.acompaname_backend.user.TerminosYPrivacidad;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTORequest;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTOResponse;
@@ -17,6 +19,8 @@ public class UsuarioMapper {
         usuario.setTelefono(dto.telefono());
         usuario.setPassword(dto.password());
         usuario.setRoles(roles);
+        usuario.setFechaAceptacionTerminos(LocalDateTime.now());
+        usuario.setVersionTerminos(TerminosYPrivacidad.VERSION_ACTUAL);
         return usuario;
     }
 
