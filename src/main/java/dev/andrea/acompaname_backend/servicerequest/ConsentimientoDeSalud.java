@@ -5,7 +5,7 @@ package dev.andrea.acompaname_backend.servicerequest;
 // qué texto aceptó cada familia (RGPD, artículo 9: datos de salud con consentimiento explícito)
 public final class ConsentimientoDeSalud {
 
-    public static final String VERSION_ACTUAL = "2026-12";
+    public static final String VERSION_ACTUAL = "2026-12-2";
 
     private ConsentimientoDeSalud() {
     }
