@@ -191,6 +191,20 @@ public class SolicitudServiceImplEstadosTest {
         verify(pagoRepository).save(Mockito.any(PagoEntity.class));
     }
 
+    @Test
+    void testConLosPagosApagadosAlCompletarNoSeCreaElPago() {
+        service.setPagosActivos(false);
+        loguearComo("pepe@test.com");
+        SolicitudEntity solicitud = solicitudEn(EstadoSolicitud.ACEPTADA);
+        when(repository.findById(1L)).thenReturn(Optional.of(solicitud));
+        when(repository.save(Mockito.any(SolicitudEntity.class))).thenReturn(solicitud);
+
+        SolicitudDTOResponse resultado = service.cambiarEstado(1L, EstadoSolicitud.COMPLETADA);
+
+        assertThat(resultado.estado(), is(equalTo(EstadoSolicitud.COMPLETADA)));
+        verify(pagoRepository, never()).save(Mockito.any(PagoEntity.class));
+    }
+
     // ---- Edición ----
 
     @Test
