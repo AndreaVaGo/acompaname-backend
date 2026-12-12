@@ -24,6 +24,7 @@ import dev.andrea.acompaname_backend.user.dtos.UsuarioDTOResponse;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionAccesoDenegado;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionEmailDuplicado;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionNotFound;
+import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionSinAceptarTerminos;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionPasswordInvalida;
 import dev.andrea.acompaname_backend.user.mappers.UsuarioMapper;
 
@@ -82,6 +83,11 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Transactional
     @Override
     public UsuarioDTOResponse storeEntity(UsuarioDTORequest dto) {
+        // Sin la casilla de términos y privacidad marcada no se crea la cuenta
+        if (!Boolean.TRUE.equals(dto.aceptaTerminos())) {
+            throw new UsuarioExceptionSinAceptarTerminos(
+                    "Debes aceptar los términos y la política de privacidad para crear la cuenta.");
+        }
         if (repository.findByEmail(dto.email()).isPresent()) {
             throw new UsuarioExceptionEmailDuplicado(
                     "No ha sido posible completar el registro con los datos proporcionados.");
