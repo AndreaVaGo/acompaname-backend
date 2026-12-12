@@ -17,6 +17,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.context.TestPropertySource;
 
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorEntity;
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
@@ -32,6 +33,8 @@ import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
 // que el pago de una solicitud se genera al completarla y no antes.
 @DataJpaTest
 @Import(SolicitudServiceImpl.class)
+// En la beta los pagos están apagados por defecto; aquí se activan para probar que se crean
+@TestPropertySource(properties = "pagos.activos=true")
 public class SolicitudServiceImplPagoIntegrationTest extends ContenedorMySqlRepositorios {
 
     @Autowired
