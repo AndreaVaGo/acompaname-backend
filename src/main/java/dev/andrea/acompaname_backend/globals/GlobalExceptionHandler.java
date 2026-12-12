@@ -42,6 +42,7 @@ import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionAccesoDeneg
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionEmailDuplicado;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionNotFound;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionPasswordInvalida;
+import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionSinAceptarTerminos;
 import dev.andrea.acompaname_backend.review.exceptions.ValoracionExceptionAccesoDenegado;
 import dev.andrea.acompaname_backend.review.exceptions.ValoracionExceptionConflicto;
 import dev.andrea.acompaname_backend.review.exceptions.ValoracionExceptionNotFound;
@@ -157,6 +158,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UsuarioExceptionEmailDuplicado.class)
     public ResponseEntity<String> handleUsuarioEmailDuplicadoException(UsuarioExceptionEmailDuplicado exception) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(exception.getMessage());
+    }
+
+    // La persona no ha aceptado los términos y la política de privacidad al registrarse
+    @ExceptionHandler(UsuarioExceptionSinAceptarTerminos.class)
+    public ResponseEntity<String> handleUsuarioSinAceptarTerminosException(
+            UsuarioExceptionSinAceptarTerminos exception) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception.getMessage());
     }
 
     @ExceptionHandler(SolicitudExceptionAccesoDenegado.class)

@@ -64,6 +64,11 @@ public class UsuarioEntity {
     // la contraseña, para que una sesión robada no siga abierta. Vacío: ningún token se ha invalidado
     private Instant sesionesValidasDesde;
 
+    // Cuándo aceptó los términos y la política de privacidad, y qué versión (RGPD: poder demostrarlo).
+    // Vacíos: la cuenta es anterior a la casilla de aceptación
+    private LocalDateTime fechaAceptacionTerminos;
+    private String versionTerminos;
+
     // Cierra todas las sesiones abiertas: los tokens emitidos hasta este momento dejan de valer.
     // Los tokens llevan la hora en segundos, así que se compara también en segundos
     public void cerrarSesiones() {
@@ -75,6 +80,14 @@ public class UsuarioEntity {
         if (fechaAlta == null) {
             fechaAlta = LocalDateTime.now();
         }
+    }
+
+    // Constructor sin la aceptación de términos (queda vacía), para no romper el código que ya existía
+    public UsuarioEntity(Long id, String nombre, String email, String telefono, String password,
+            Set<RoleEntity> roles, boolean activo, boolean dosPasos, LocalDateTime fechaAlta,
+            Instant sesionesValidasDesde) {
+        this(id, nombre, email, telefono, password, roles, activo, dosPasos, fechaAlta, sesionesValidasDesde,
+                null, null);
     }
 
     // Constructor sin fechaAlta (se rellena al guardar), para no romper el código que ya existía
