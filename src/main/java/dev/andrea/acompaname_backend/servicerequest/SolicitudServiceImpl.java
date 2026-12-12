@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -58,6 +59,9 @@ public class SolicitudServiceImpl implements SolicitudService {
     // la solicitud funciona igual, solo que sin mandar correos
     private AvisosDeSolicitud avisos;
     private CalculoDeImporte calculoDeImporte = new CalculoDeImporte(CalculoDeImporte.RECARGO_POR_DEFECTO);
+    // Si los pagos están activos, al completar una solicitud se crea su pago y se avisa a la familia.
+    // Sin Spring (tests unitarios) está activo; la configuración (pagos.activos) lo apaga en la beta
+    private boolean pagosActivos = true;
 
     public SolicitudServiceImpl(SolicitudRepository repository, UsuarioRepository usuarioRepository,
             PerfilCuidadorRepository perfilCuidadorRepository, PagoRepository pagoRepository,
@@ -79,6 +83,12 @@ public class SolicitudServiceImpl implements SolicitudService {
     @Autowired(required = false)
     public void setCalculoDeImporte(CalculoDeImporte calculoDeImporte) {
         this.calculoDeImporte = calculoDeImporte;
+    }
+
+    // En la beta gratuita pagos.activos es false: no se crea ningún pago ni se avisa de pagos pendientes
+    @Value("${pagos.activos:false}")
+    public void setPagosActivos(boolean pagosActivos) {
+        this.pagosActivos = pagosActivos;
     }
 
     private SolicitudEntity findEntityById(Long id) {
@@ -311,7 +321,7 @@ public class SolicitudServiceImpl implements SolicitudService {
         }
         solicitud.setEstado(nuevoEstado);
         SolicitudEntity solicitudActualizada = repository.save(solicitud);
-        if (seCompleta && !pagoRepository.existsBySolicitudId(solicitud.getId())) {
+        if (seCompleta && pagosActivos && !pagoRepository.existsBySolicitudId(solicitud.getId())) {
             // Al completar la solicitud se genera su pago pendiente: horas x tarifa del cuidador,
             // con recargo por cada persona extra. La familia solo paga cuando el servicio ya se ha realizado
             BigDecimal importe = calculoDeImporte.calcular(solicitud, solicitud.getCuidador().getTarifaHora(),
