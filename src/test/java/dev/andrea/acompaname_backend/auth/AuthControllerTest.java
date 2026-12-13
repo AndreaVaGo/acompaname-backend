@@ -32,6 +32,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import dev.andrea.acompaname_backend.captcha.CaptchaInvalidoException;
 import dev.andrea.acompaname_backend.captcha.VerificadorCaptcha;
 import dev.andrea.acompaname_backend.role.RoleEntity;
+import dev.andrea.acompaname_backend.security.BloqueoDeCuenta;
 import dev.andrea.acompaname_backend.security.DemasiadasPeticionesException;
 import dev.andrea.acompaname_backend.security.JwtService;
 import dev.andrea.acompaname_backend.security.LimitadorDePeticiones;
@@ -58,6 +59,8 @@ public class AuthControllerTest {
     private VerificadorCaptcha verificadorCaptcha;
     @MockitoBean
     private DosPasosService dosPasosService;
+    @MockitoBean
+    private BloqueoDeCuenta bloqueoDeCuenta;
 
     // Hace que el AuthenticationManager acepte el login y devuelva a esa persona
     private void simularLoginCorrecto(Long id, String email, String nombreRol) {
@@ -185,6 +188,51 @@ public class AuthControllerTest {
 
         // MockMvc hace las peticiones desde 127.0.0.1
         Mockito.verify(limitador).comprobar("login:127.0.0.1");
+    }
+
+    // ---------- Bloqueo temporal de la cuenta ----------
+
+    @Test
+    void testElLoginPreguntaAlBloqueoPorElCorreoAntesDeComprobarLaContrasena() throws Exception {
+        simularLoginCorrecto(5L, "ana@test.com", "FAMILIA");
+
+        hacerLogin("ana@test.com", "1234");
+
+        Mockito.verify(bloqueoDeCuenta).comprobar("ana@test.com");
+    }
+
+    @Test
+    void testUnaCuentaBloqueadaDa429YNoSeComprueba() throws Exception {
+        Mockito.doThrow(new DemasiadasPeticionesException(
+                "Demasiados intentos fallidos con esta cuenta. Espera 15 minutos y vuelve a intentarlo."))
+                .when(bloqueoDeCuenta).comprobar("ana@test.com");
+
+        MockHttpServletResponse response = hacerLogin("ana@test.com", "1234");
+
+        assertThat(response.getStatus(), is(equalTo(429)));
+        assertThat(response.getContentAsString(), containsString("Demasiados intentos fallidos"));
+        Mockito.verifyNoInteractions(authenticationManager);
+    }
+
+    @Test
+    void testUnLoginFallidoSeCuentaComoFalloDeEsaCuenta() throws Exception {
+        Mockito.when(authenticationManager.authenticate(ArgumentMatchers.any(Authentication.class)))
+                .thenThrow(new BadCredentialsException("Credenciales incorrectas"));
+
+        hacerLogin("ana@test.com", "mala");
+
+        Mockito.verify(bloqueoDeCuenta).registrarFallo("ana@test.com");
+        Mockito.verify(bloqueoDeCuenta, Mockito.never()).reiniciar(ArgumentMatchers.anyString());
+    }
+
+    @Test
+    void testUnLoginCorrectoOlvidaLosFallosDeEsaCuenta() throws Exception {
+        simularLoginCorrecto(5L, "ana@test.com", "FAMILIA");
+
+        hacerLogin("ana@test.com", "1234");
+
+        Mockito.verify(bloqueoDeCuenta).reiniciar("ana@test.com");
+        Mockito.verify(bloqueoDeCuenta, Mockito.never()).registrarFallo(ArgumentMatchers.anyString());
     }
 
     @Test
