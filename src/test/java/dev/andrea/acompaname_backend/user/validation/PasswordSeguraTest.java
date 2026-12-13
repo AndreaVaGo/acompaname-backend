@@ -43,7 +43,7 @@ class PasswordSeguraTest {
     @ParameterizedTest
     @ValueSource(strings = {
             "Abcdef1!", // justo 8 caracteres, cumple todo
-            "Contraseña1!", // con ñ (cuenta como letra minúscula)
+            "Contraseña7#", // con ñ (cuenta como letra minúscula)
             "Secreta#2026", // símbolo distinto
             "aB3$aB3$aB3$" // caracteres repetidos
     })
@@ -63,6 +63,22 @@ class PasswordSeguraTest {
     })
     void rechazaContraseñasQueNoCumplenAlgúnRequisito(String password) {
         assertEquals(1, validar(password).size(), "Debería ser inválida: '" + password + "'");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "Password123!", // la más típica
+            "Qwerty123!", // teclado
+            "Contraseña1!", // en español
+            "pAsSwOrD123!" // mezclando mayúsculas y minúsculas: tampoco vale
+    })
+    void rechazaContraseñasMuyComunes(String password) {
+        assertEquals(1, validar(password).size(), "Debería ser inválida: " + password);
+    }
+
+    @Test
+    void aceptaUnaContraseñaParecidaALasComunesPeroNoIgual() {
+        assertTrue(validar("Password123!x").isEmpty());
     }
 
     @Test
