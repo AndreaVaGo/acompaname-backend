@@ -16,7 +16,7 @@ public class ValoracionMapperTest {
 
     @Test
     void testLaFechaDeLaValoracionNuevaEsLaDeHoy() {
-        ValoracionDTORequest dto = new ValoracionDTORequest("Muy bien", 5, 1L);
+        ValoracionDTORequest dto = new ValoracionDTORequest(5, 1L);
 
         ValoracionEntity valoracion = ValoracionMapper.toEntity(dto, null);
 

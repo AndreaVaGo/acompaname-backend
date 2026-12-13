@@ -199,7 +199,7 @@ public class AdminServiceImpl implements AdminService {
         for (ValoracionEntity valoracion : valoracionRepository.findTop5ByOrderByFechaDescIdDesc()) {
             SolicitudEntity solicitud = valoracion.getSolicitud();
             respuesta.add(new AdminValoracionDTOResponse(valoracion.getId(), valoracion.getPuntuacion(),
-                    valoracion.getComentario(), valoracion.getFecha(), solicitud.getFamilia().getNombre(),
+                    valoracion.getFecha(), solicitud.getFamilia().getNombre(),
                     solicitud.getCuidador().getUsuario().getNombre()));
         }
         return respuesta;

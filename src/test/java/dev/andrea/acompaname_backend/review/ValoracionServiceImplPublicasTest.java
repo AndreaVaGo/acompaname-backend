@@ -35,7 +35,7 @@ public class ValoracionServiceImplPublicasTest {
     }
 
     @Test
-    void testDevuelvePuntuacionComentarioYFecha() {
+    void testDevuelvePuntuacionYFecha() {
         List<ValoracionEntity> valoraciones = List.of(
                 new ValoracionEntity(1L, "Muy buena atención", 5, LocalDate.of(2026, 9, 11), null),
                 new ValoracionEntity(2L, "Puntual", 4, LocalDate.of(2026, 9, 5), null));
@@ -45,9 +45,8 @@ public class ValoracionServiceImplPublicasTest {
 
         assertThat(resultado.size(), is(equalTo(2)));
         assertThat(resultado.get(0).puntuacion(), is(equalTo(5)));
-        assertThat(resultado.get(0).comentario(), is(equalTo("Muy buena atención")));
         assertThat(resultado.get(0).fecha(), is(equalTo(LocalDate.of(2026, 9, 11))));
-        assertThat(resultado.get(1).comentario(), is(equalTo("Puntual")));
+        assertThat(resultado.get(1).puntuacion(), is(equalTo(4)));
     }
 
     @Test

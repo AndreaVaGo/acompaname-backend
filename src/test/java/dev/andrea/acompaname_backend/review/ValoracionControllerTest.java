@@ -40,7 +40,7 @@ public class ValoracionControllerTest {
 
     @Test
     void testIndex() throws Exception {
-        ValoracionDTOResponse valoracion = new ValoracionDTOResponse(1L, "Muy buena atención", 5,
+        ValoracionDTOResponse valoracion = new ValoracionDTOResponse(1L, 5,
                 LocalDate.of(2026, 9, 11), 1L);
         List<ValoracionDTOResponse> valoraciones = new ArrayList<>();
         valoraciones.add(valoracion);
@@ -54,12 +54,12 @@ public class ValoracionControllerTest {
 
         assertThat(response.getStatus(), is(equalTo(200)));
         assertThat(response.getContentAsString(), is(equalTo(json)));
-        assertThat(response.getContentAsString(), containsString("Muy buena atención"));
+        assertThat(response.getContentAsString(), containsString("\"puntuacion\":5"));
     }
 
     @Test
     void testGetById() throws Exception {
-        ValoracionDTOResponse valoracion = new ValoracionDTOResponse(1L, "Muy buena atención", 5,
+        ValoracionDTOResponse valoracion = new ValoracionDTOResponse(1L, 5,
                 LocalDate.of(2026, 9, 11), 1L);
         String json = mapper.writeValueAsString(valoracion);
         when(service.getById(1L)).thenReturn(valoracion);
@@ -71,13 +71,13 @@ public class ValoracionControllerTest {
 
         assertThat(response.getStatus(), is(equalTo(200)));
         assertThat(response.getContentAsString(), is(equalTo(json)));
-        assertThat(response.getContentAsString(), containsString("Muy buena atención"));
+        assertThat(response.getContentAsString(), containsString("\"puntuacion\":5"));
     }
 
     @Test
     void testStore() throws Exception {
-        ValoracionDTORequest dto = new ValoracionDTORequest("Excelente trato", 5, 1L);
-        ValoracionDTOResponse dtoResponse = new ValoracionDTOResponse(1L, "Excelente trato", 5,
+        ValoracionDTORequest dto = new ValoracionDTORequest(5, 1L);
+        ValoracionDTOResponse dtoResponse = new ValoracionDTOResponse(1L, 5,
                 LocalDate.of(2026, 9, 12), 1L);
         String json = mapper.writeValueAsString(dtoResponse);
         when(service.storeEntity(Mockito.any(ValoracionDTORequest.class))).thenReturn(dtoResponse);
@@ -88,12 +88,12 @@ public class ValoracionControllerTest {
                 .getResponse();
         assertThat(response.getStatus(), is(equalTo(201)));
         assertThat(response.getContentAsString(), is(equalTo(json)));
-        assertThat(response.getContentAsString(), containsString("Excelente trato"));
+        assertThat(response.getContentAsString(), containsString("\"puntuacion\":5"));
     }
 
     @Test
     void testStoreSigueFuncionandoSiElClienteTodaviaEnviaLaFecha() throws Exception {
-        ValoracionDTOResponse dtoResponse = new ValoracionDTOResponse(1L, "Bien", 5, LocalDate.of(2026, 9, 12), 1L);
+        ValoracionDTOResponse dtoResponse = new ValoracionDTOResponse(1L, 5, LocalDate.of(2026, 9, 12), 1L);
         when(service.storeEntity(Mockito.any(ValoracionDTORequest.class))).thenReturn(dtoResponse);
 
         MockHttpServletResponse response = mockMvc.perform(post("/api/v1/valoraciones")
@@ -107,7 +107,7 @@ public class ValoracionControllerTest {
 
     @Test
     void testStorePuntuacionMenorQueUno() throws Exception {
-        ValoracionDTORequest dto = new ValoracionDTORequest("Mal", 0, 1L);
+        ValoracionDTORequest dto = new ValoracionDTORequest(0, 1L);
 
         MockHttpServletResponse response = mockMvc.perform(post("/api/v1/valoraciones")
                 .contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(dto)))
@@ -120,7 +120,7 @@ public class ValoracionControllerTest {
 
     @Test
     void testStorePuntuacionMayorQueCinco() throws Exception {
-        ValoracionDTORequest dto = new ValoracionDTORequest("Genial", 6, 1L);
+        ValoracionDTORequest dto = new ValoracionDTORequest(6, 1L);
 
         MockHttpServletResponse response = mockMvc.perform(post("/api/v1/valoraciones")
                 .contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(dto)))

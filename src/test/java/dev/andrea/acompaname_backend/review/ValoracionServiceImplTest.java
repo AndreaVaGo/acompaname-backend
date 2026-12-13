@@ -93,7 +93,7 @@ public class ValoracionServiceImplTest {
         List<ValoracionDTOResponse> valoraciones = service.getEntities();
 
         assertThat(valoraciones.size(), is(equalTo(1)));
-        assertThat(valoraciones.get(0).comentario(), is(equalTo("Muy buena atención")));
+        assertThat(valoraciones.get(0).puntuacion(), is(equalTo(5)));
     }
 
     @Test
@@ -131,7 +131,6 @@ public class ValoracionServiceImplTest {
 
         ValoracionDTOResponse valoracion = service.getById(1L);
 
-        assertThat(valoracion.comentario(), is(equalTo("Muy buena atención")));
         assertThat(valoracion.puntuacion(), is(equalTo(5)));
     }
 
@@ -166,13 +165,12 @@ public class ValoracionServiceImplTest {
         SolicitudEntity solicitud = crearSolicitudMock();
         when(solicitudRepository.findById(1L)).thenReturn(Optional.of(solicitud));
 
-        ValoracionDTORequest dto = new ValoracionDTORequest("Excelente trato", 5, 1L);
+        ValoracionDTORequest dto = new ValoracionDTORequest(5, 1L);
         when(repository.save(Mockito.any(ValoracionEntity.class))).thenReturn(
-                new ValoracionEntity(1L, dto.comentario(), dto.puntuacion(), LocalDate.of(2026, 9, 12), solicitud));
+                new ValoracionEntity(1L, null, dto.puntuacion(), LocalDate.of(2026, 9, 12), solicitud));
 
         ValoracionDTOResponse entity = service.storeEntity(dto);
 
-        assertThat(entity.comentario(), is(equalTo("Excelente trato")));
         assertThat(entity.puntuacion(), is(equalTo(5)));
     }
 
@@ -200,10 +198,9 @@ public class ValoracionServiceImplTest {
         when(repository.findById(1L)).thenReturn(Optional.of(valoracionExistente));
         when(repository.save(Mockito.any(ValoracionEntity.class))).thenReturn(valoracionExistente);
 
-        ValoracionDTORequest dto = new ValoracionDTORequest("Comentario actualizado", 4, 1L);
+        ValoracionDTORequest dto = new ValoracionDTORequest(4, 1L);
         ValoracionDTOResponse resultado = service.update(1L, dto);
 
-        assertThat(resultado.comentario(), is(equalTo("Comentario actualizado")));
         assertThat(resultado.puntuacion(), is(equalTo(4)));
         // Al editar no se cambia la fecha de la valoración
         assertThat(resultado.fecha(), is(equalTo(LocalDate.of(2026, 9, 11))));
