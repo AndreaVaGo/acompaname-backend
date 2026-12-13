@@ -113,7 +113,6 @@ public class ValoracionServiceImpl implements ValoracionService {
     public ValoracionDTOResponse update(Long id, ValoracionDTORequest dto) {
         ValoracionEntity valoracionExistente = findEntityById(id);
         verificarPropietario(valoracionExistente.getSolicitud());
-        valoracionExistente.setComentario(dto.comentario());
         valoracionExistente.setPuntuacion(dto.puntuacion());
         ValoracionEntity valoracionActualizada = repository.save(valoracionExistente);
         return ValoracionMapper.toDTO(valoracionActualizada);
