@@ -6,7 +6,6 @@ import java.time.LocalDate;
 public record AdminValoracionDTOResponse(
         Long id,
         Integer puntuacion,
-        String comentario,
         LocalDate fecha,
         String nombreFamilia,
         String nombreCuidador) {
