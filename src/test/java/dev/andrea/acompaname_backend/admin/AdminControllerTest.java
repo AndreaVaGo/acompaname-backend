@@ -96,8 +96,8 @@ public class AdminControllerTest {
     @Test
     void testUltimasValoracionesDevuelveLaLista() throws Exception {
         List<AdminValoracionDTOResponse> ultimas = List.of(
-                new AdminValoracionDTOResponse(2L, 5, "Muy bien", LocalDate.of(2026, 11, 10), "Ana", "Pepe"),
-                new AdminValoracionDTOResponse(1L, 3, "Normal", LocalDate.of(2026, 11, 9), "Luis", "Marta"));
+                new AdminValoracionDTOResponse(2L, 5, LocalDate.of(2026, 11, 10), "Ana", "Pepe"),
+                new AdminValoracionDTOResponse(1L, 3, LocalDate.of(2026, 11, 9), "Luis", "Marta"));
         when(service.ultimasValoraciones()).thenReturn(ultimas);
         String json = mapper.writeValueAsString(ultimas);
 
