@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import dev.andrea.acompaname_backend.captcha.VerificadorCaptcha;
+import dev.andrea.acompaname_backend.security.BloqueoDeCuenta;
 import dev.andrea.acompaname_backend.security.JwtService;
 import dev.andrea.acompaname_backend.security.LimitadorDePeticiones;
 import dev.andrea.acompaname_backend.security.SecurityUser;
@@ -32,15 +33,17 @@ public class AuthController {
     private final LimitadorDePeticiones limitador;
     private final VerificadorCaptcha verificadorCaptcha;
     private final DosPasosService dosPasosService;
+    private final BloqueoDeCuenta bloqueoDeCuenta;
 
     public AuthController(AuthenticationManager authenticationManager, JwtService jwtService,
             LimitadorDePeticiones limitador, VerificadorCaptcha verificadorCaptcha,
-            DosPasosService dosPasosService) {
+            DosPasosService dosPasosService, BloqueoDeCuenta bloqueoDeCuenta) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.limitador = limitador;
         this.verificadorCaptcha = verificadorCaptcha;
         this.dosPasosService = dosPasosService;
+        this.bloqueoDeCuenta = bloqueoDeCuenta;
     }
 
     @PostMapping("/login")
@@ -50,6 +53,9 @@ public class AuthController {
         limitador.comprobar("login:" + peticion.getRemoteAddr());
         // Después, el CAPTCHA (si está activado). Sin él válido, ni se mira la contraseña
         verificadorCaptcha.verificar(request.captchaToken(), peticion.getRemoteAddr());
+        // Y si esa cuenta ya tiene demasiados fallos seguidos, se corta antes de mirar la contraseña.
+        // Se hace igual con un correo que exista y con uno que no, para no revelar cuál existe
+        bloqueoDeCuenta.comprobar(request.email());
 
         Authentication auth;
         try {
@@ -60,9 +66,14 @@ public class AuthController {
             // Se deja un aviso en el log solo con la IP (la hora la pone el propio log), para poder ver
             // ataques de fuerza bruta. Nunca se escribe el email ni la contraseña
             log.warn("Intento de login fallido desde la IP {}", peticion.getRemoteAddr());
+            // El fallo también se cuenta para esa cuenta, por si el ataque llega desde muchas IP
+            bloqueoDeCuenta.registrarFallo(request.email());
             // Siempre el mismo 401, sin decir si falló el email o la contraseña
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
+
+        // Con la contraseña correcta, los fallos anteriores de esa cuenta se olvidan
+        bloqueoDeCuenta.reiniciar(request.email());
 
         SecurityUser securityUser = (SecurityUser) auth.getPrincipal();
         UsuarioEntity usuario = securityUser.getUsuario();
