@@ -12,7 +12,6 @@ public class ValoracionMapper {
 
     public static ValoracionEntity toEntity(ValoracionDTORequest dto, SolicitudEntity solicitud) {
         ValoracionEntity valoracion = new ValoracionEntity();
-        valoracion.setComentario(dto.comentario());
         valoracion.setPuntuacion(dto.puntuacion());
         // La fecha la pone el servidor (hoy), no la persona que valora
         valoracion.setFecha(LocalDate.now());
@@ -23,7 +22,6 @@ public class ValoracionMapper {
     public static ValoracionDTOResponse toDTO(ValoracionEntity entity) {
         ValoracionDTOResponse dtoResponse = new ValoracionDTOResponse(
                 entity.getId(),
-                entity.getComentario(),
                 entity.getPuntuacion(),
                 entity.getFecha(),
                 entity.getSolicitud().getId());
@@ -33,7 +31,6 @@ public class ValoracionMapper {
     public static ValoracionPublicaDTOResponse toPublicaDTO(ValoracionEntity entity) {
         return new ValoracionPublicaDTOResponse(
                 entity.getPuntuacion(),
-                entity.getComentario(),
                 entity.getFecha());
     }
 }
