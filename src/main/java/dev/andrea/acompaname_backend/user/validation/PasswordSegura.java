@@ -22,6 +22,8 @@ import jakarta.validation.constraints.Pattern;
  * Exige entre 8 y 72 caracteres (72 es el límite de BCrypt), con al menos una
  * mayúscula, una minúscula, un número y un carácter especial.
  *
+ * Además, rechaza las contraseñas muy comunes (ver PasswordSeguraValidator).
+ *
  * Una contraseña nula pasa esta regla; para exigirla se combina con @NotBlank.
  */
 
@@ -29,9 +31,9 @@ import jakarta.validation.constraints.Pattern;
 @Documented
 
 // @Constraint: le dice a Jakarta "esto es una regla de validación".
-// validatedBy = {} significa que no tiene una clase propia que valide: la
-// validación la hacen las anotaciones que lleva encima (aquí, @Pattern).
-@Constraint(validatedBy = {})
+// validatedBy indica la clase que comprueba que la contraseña no sea de las más
+// comunes. El resto de la validación la hace la anotación @Pattern que lleva encima.
+@Constraint(validatedBy = PasswordSeguraValidator.class)
 
 // @Target: en qué sitios se puede poner la anotación.
 // FIELD = encima de un campo (los componentes de un record cuentan como campo).
@@ -60,7 +62,7 @@ public @interface PasswordSegura {
 
     // Mensaje de error por defecto. Quien use la anotación puede cambiarlo:
     // @PasswordSegura(message = "otro mensaje")
-    String message() default "La contraseña debe tener entre 8 y 72 caracteres, con mayúscula, minúscula, número y carácter especial";
+    String message() default "La contraseña debe tener entre 8 y 72 caracteres, con mayúscula, minúscula, número y carácter especial, y no puede ser una contraseña muy común";
 
     // Miembros obligatorios de toda anotación de validación de Jakarta.
     // groups: permite validar solo en ciertas situaciones (no lo usamos).
