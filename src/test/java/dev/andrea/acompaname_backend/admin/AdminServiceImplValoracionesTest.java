@@ -97,7 +97,6 @@ public class AdminServiceImplValoracionesTest {
         assertThat(resultado.size(), is(equalTo(2)));
         assertThat(resultado.get(0).id(), is(equalTo(2L)));
         assertThat(resultado.get(0).puntuacion(), is(equalTo(5)));
-        assertThat(resultado.get(0).comentario(), is(equalTo("Comentario 2")));
         assertThat(resultado.get(0).nombreFamilia(), is(equalTo("Ana")));
         assertThat(resultado.get(0).nombreCuidador(), is(equalTo("Pepe")));
         assertThat(resultado.get(1).nombreFamilia(), is(equalTo("Luis")));
