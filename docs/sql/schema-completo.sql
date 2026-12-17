@@ -198,6 +198,7 @@ CREATE TABLE `usuarios` (
   `activo` tinyint(1) NOT NULL DEFAULT '1',
   `dos_pasos` tinyint(1) NOT NULL DEFAULT '0',
   `email` varchar(255) NOT NULL,
+  `es_demo` tinyint(1) NOT NULL DEFAULT '0',
   `fecha_aceptacion_terminos` datetime(6) DEFAULT NULL,
   `fecha_alta` datetime(6) DEFAULT NULL,
   `nombre` varchar(255) DEFAULT NULL,

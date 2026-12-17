@@ -69,6 +69,13 @@ public class UsuarioEntity {
     private LocalDateTime fechaAceptacionTerminos;
     private String versionTerminos;
 
+    // Cuenta de la demostración pública (ACOM-309). Solo las crea DemoInitializer, nunca el registro.
+    // Las restricciones y el reinicio nocturno de la demo se apoyan SOLO en esta marca, para no tocar nunca a una
+    // persona real. El "default false" deja como normales a los usuarios que ya existían en la base de datos
+    @Builder.Default
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private boolean esDemo = false;
+
     // Cierra todas las sesiones abiertas: los tokens emitidos hasta este momento dejan de valer.
     // Los tokens llevan la hora en segundos, así que se compara también en segundos
     public void cerrarSesiones() {
@@ -80,6 +87,14 @@ public class UsuarioEntity {
         if (fechaAlta == null) {
             fechaAlta = LocalDateTime.now();
         }
+    }
+
+    // Constructor sin esDemo (queda false: cuenta normal), para no romper el código que ya existía
+    public UsuarioEntity(Long id, String nombre, String email, String telefono, String password,
+            Set<RoleEntity> roles, boolean activo, boolean dosPasos, LocalDateTime fechaAlta,
+            Instant sesionesValidasDesde, LocalDateTime fechaAceptacionTerminos, String versionTerminos) {
+        this(id, nombre, email, telefono, password, roles, activo, dosPasos, fechaAlta, sesionesValidasDesde,
+                fechaAceptacionTerminos, versionTerminos, false);
     }
 
     // Constructor sin la aceptación de términos (queda vacía), para no romper el código que ya existía

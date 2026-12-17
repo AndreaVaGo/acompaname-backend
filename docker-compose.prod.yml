@@ -70,6 +70,9 @@ services:
       # Verificar el lugar del fichaje manda la dirección del servicio a un tercero (Nominatim):
       # apagado hasta que la política de privacidad lo explique y se decida activarlo
       FICHAJE_VERIFICAR_LUGAR: ${FICHAJE_VERIFICAR_LUGAR:-false}
+      # Demostración pública (ACOM-309): apagada por defecto. Con DEMO_ACTIVO=true hace falta DEMO_PASSWORD
+      DEMO_ACTIVO: ${DEMO_ACTIVO:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
     # Sin "ports": solo Caddy puede hablar con el back, por la red interna
     expose:
       - "8080"
