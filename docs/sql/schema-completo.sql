@@ -14,6 +14,7 @@
 -- (JPA_DDL_AUTO=update) y se volcó con mysqldump --no-data (25 nov 2026, estado de ACOM-250).
 -- Incluye ya lo de acom-241-fichajes.sql y acom-243-fecha-alta.sql; esos dos scripts quedan
 -- solo como historial para bases de datos que ya existían.
+-- Revisado el 16 dic 2026 (ACOM-306): se añadieron las columnas de usuarios de acom-285-aceptacion-terminos.sql.
 --
 -- MANTENIMIENTO: cada vez que cambie una entidad hay que (1) añadir un script de migración
 -- nuevo en docs/sql/ para las bases que ya existen y (2) actualizar este archivo.
@@ -197,11 +198,13 @@ CREATE TABLE `usuarios` (
   `activo` tinyint(1) NOT NULL DEFAULT '1',
   `dos_pasos` tinyint(1) NOT NULL DEFAULT '0',
   `email` varchar(255) NOT NULL,
+  `fecha_aceptacion_terminos` datetime(6) DEFAULT NULL,
   `fecha_alta` datetime(6) DEFAULT NULL,
   `nombre` varchar(255) DEFAULT NULL,
   `password` varchar(255) DEFAULT NULL,
   `sesiones_validas_desde` datetime(6) DEFAULT NULL,
   `telefono` varchar(255) DEFAULT NULL,
+  `version_terminos` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_usuarios_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
