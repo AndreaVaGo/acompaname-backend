@@ -1,5 +1,6 @@
 package dev.andrea.acompaname_backend.caregiverprofile;
 
+import dev.andrea.acompaname_backend.demo.NoDisponibleEnDemo;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -56,12 +57,14 @@ public class PerfilCuidadorController {
         return ResponseEntity.status(201).body(dtoResponse);
     }
 
+    @NoDisponibleEnDemo
     @DeleteMapping("{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
+    @NoDisponibleEnDemo
     @PutMapping("{id}")
     public ResponseEntity<PerfilCuidadorDTOResponse> update(@PathVariable Long id,
             @Valid @RequestBody PerfilCuidadorDTORequest dto) {

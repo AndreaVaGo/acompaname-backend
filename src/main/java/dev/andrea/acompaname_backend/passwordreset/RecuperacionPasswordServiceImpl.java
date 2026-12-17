@@ -50,9 +50,10 @@ public class RecuperacionPasswordServiceImpl implements RecuperacionPasswordServ
         }
         Optional<UsuarioEntity> encontrado = usuarioRepository.findByEmail(email.trim());
 
-        // Si el correo no existe o la cuenta está bloqueada no se hace nada ni se avisa:
+        // Si el correo no existe, la cuenta está bloqueada o es de la demostración (ACOM-309: su contraseña no se
+        // cambia, y su correo no existe) no se hace nada ni se avisa:
         // la respuesta es la misma que si existiera, así no se puede saber quién tiene cuenta
-        if (encontrado.isEmpty() || !encontrado.get().isActivo()) {
+        if (encontrado.isEmpty() || !encontrado.get().isActivo() || encontrado.get().isEsDemo()) {
             return;
         }
         UsuarioEntity usuario = encontrado.get();
