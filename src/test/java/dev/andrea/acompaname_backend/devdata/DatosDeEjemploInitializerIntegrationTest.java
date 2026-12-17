@@ -30,10 +30,10 @@ import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
 // Prueba contra un MySQL real que los datos de ejemplo de desarrollo se crean bien,
-// no se duplican al ejecutarlos otra vez y solo existen con el perfil "dev".
+// no se duplican al ejecutarlos otra vez y solo existen con el perfil "datos-ejemplo".
 // Cada test se deshace al terminar (rollback), así que no deja datos en la base compartida.
 @DataJpaTest
-@ActiveProfiles("dev")
+@ActiveProfiles({ "dev", "datos-ejemplo" })
 @Import(DatosDeEjemploInitializer.class)
 public class DatosDeEjemploInitializerIntegrationTest extends ContenedorMySqlRepositorios {
 
@@ -190,9 +190,9 @@ public class DatosDeEjemploInitializerIntegrationTest extends ContenedorMySqlRep
     }
 
     @Test
-    void testSoloSeActivaConElPerfilDev() {
+    void testSoloSeActivaConElPerfilDatosEjemplo() {
         Profile perfil = DatosDeEjemploInitializer.class.getAnnotation(Profile.class);
 
-        assertThat(perfil.value(), is(arrayContaining("dev")));
+        assertThat(perfil.value(), is(arrayContaining("datos-ejemplo")));
     }
 }
