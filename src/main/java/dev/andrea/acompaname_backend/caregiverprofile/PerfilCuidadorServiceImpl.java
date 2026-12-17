@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -27,6 +28,9 @@ public class PerfilCuidadorServiceImpl implements PerfilCuidadorService {
     private final UsuarioRepository usuarioRepository;
     private final ValoracionRepository valoracionRepository;
     private final FotoValidador fotoValidador;
+    // Si los pagos están activos, los perfiles públicos enseñan la tarifa y el recargo.
+    // Sin Spring (tests unitarios) está activo; la configuración (pagos.activos) lo apaga en la beta
+    private boolean pagosActivos = true;
 
     public PerfilCuidadorServiceImpl(PerfilCuidadorRepository repository, UsuarioRepository usuarioRepository,
             ValoracionRepository valoracionRepository, FotoValidador fotoValidador) {
@@ -34,6 +38,12 @@ public class PerfilCuidadorServiceImpl implements PerfilCuidadorService {
         this.usuarioRepository = usuarioRepository;
         this.valoracionRepository = valoracionRepository;
         this.fotoValidador = fotoValidador;
+    }
+
+    // En la beta gratuita pagos.activos es false: las respuestas públicas no llevan tarifa ni recargo
+    @Value("${pagos.activos:false}")
+    public void setPagosActivos(boolean pagosActivos) {
+        this.pagosActivos = pagosActivos;
     }
 
     private PerfilCuidadorEntity findEntityById(Long id) {
@@ -89,7 +99,7 @@ public class PerfilCuidadorServiceImpl implements PerfilCuidadorService {
                 media = redondearMedia((Double) fila[1]);
                 numValoraciones = (Long) fila[2];
             }
-            resultado.add(PerfilCuidadorMapper.toDTOPublico(perfil, media, numValoraciones));
+            resultado.add(PerfilCuidadorMapper.toDTOPublico(perfil, media, numValoraciones, pagosActivos));
         }
         return resultado;
     }
@@ -100,7 +110,7 @@ public class PerfilCuidadorServiceImpl implements PerfilCuidadorService {
         Double media = redondearMedia(valoracionRepository.mediaPorCuidador(perfil.getId()));
         Long numValoraciones = valoracionRepository.countBySolicitudCuidadorId(perfil.getId());
         // Perfil público: la foto va como dirección, no como imagen dentro de la respuesta
-        return PerfilCuidadorMapper.toDTOPublico(perfil, media, numValoraciones);
+        return PerfilCuidadorMapper.toDTOPublico(perfil, media, numValoraciones, pagosActivos);
     }
 
     @Override
