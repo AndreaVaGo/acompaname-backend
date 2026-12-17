@@ -1,5 +1,6 @@
 package dev.andrea.acompaname_backend.user;
 
+import dev.andrea.acompaname_backend.demo.NoDisponibleEnDemo;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -58,12 +59,14 @@ public class UsuarioController {
         return ResponseEntity.status(201).body(dtoResponse);
     }
 
+    @NoDisponibleEnDemo
     @DeleteMapping("{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
+    @NoDisponibleEnDemo
     @PatchMapping("{id}/password")
     public ResponseEntity<Void> cambiarPassword(@PathVariable Long id,
             @Valid @RequestBody CambiarPasswordDTO dto) {
@@ -71,6 +74,7 @@ public class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 
+    @NoDisponibleEnDemo
     @PostMapping("{id}/cerrar-sesiones")
     public ResponseEntity<Void> cerrarSesiones(@PathVariable Long id) {
         service.cerrarSesiones(id);
@@ -87,6 +91,7 @@ public class UsuarioController {
                 .body(datos);
     }
 
+    @NoDisponibleEnDemo
     @PatchMapping("{id}/contacto")
     public ResponseEntity<UsuarioDTOResponse> actualizarContacto(@PathVariable Long id,
             @Valid @RequestBody ActualizarContactoDTO dto) {
