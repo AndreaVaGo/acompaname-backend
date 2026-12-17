@@ -1,5 +1,6 @@
 package dev.andrea.acompaname_backend.schedule;
 
+import dev.andrea.acompaname_backend.demo.NoDisponibleEnDemo;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -41,6 +42,7 @@ public class BloqueOcupadoController {
     }
 
     // Importa los ratos ocupados de un calendario externo (archivo .ics)
+    @NoDisponibleEnDemo
     @PostMapping("/importar")
     public ResponseEntity<ImportacionCalendarioDTOResponse> importar(
             @Valid @RequestBody ImportarCalendarioDTORequest dto) {

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+import dev.andrea.acompaname_backend.demo.AccionNoDisponibleEnDemoException;
 import dev.andrea.acompaname_backend.payment.exceptions.PagoExceptionAccesoDenegado;
 import dev.andrea.acompaname_backend.payment.exceptions.PagoExceptionConflicto;
 import dev.andrea.acompaname_backend.payment.exceptions.PagoExceptionNotFound;
@@ -58,6 +59,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UsuarioExceptionNotFound.class)
     public ResponseEntity<String> handleUsuarioNotFoundException(UsuarioExceptionNotFound exception) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(exception.getMessage());
+    }
+
+    // Una cuenta de la demostración ha intentado una acción que no tiene permitida (ACOM-309)
+    @ExceptionHandler(AccionNoDisponibleEnDemoException.class)
+    public ResponseEntity<String> handleAccionNoDisponibleEnDemo(AccionNoDisponibleEnDemoException exception) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
     }
 
     @ExceptionHandler(Exception.class)

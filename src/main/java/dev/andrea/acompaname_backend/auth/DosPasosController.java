@@ -1,5 +1,6 @@
 package dev.andrea.acompaname_backend.auth;
 
+import dev.andrea.acompaname_backend.demo.NoDisponibleEnDemo;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,6 +32,7 @@ public class DosPasosController {
         return new DosPasosEstadoDTOResponse(securityUser.getUsuario().isDosPasos());
     }
 
+    @NoDisponibleEnDemo
     @PutMapping("")
     public ResponseEntity<DosPasosEstadoDTOResponse> cambiar(@Valid @RequestBody CambiarDosPasosDTORequest dto,
             Authentication authentication) {
