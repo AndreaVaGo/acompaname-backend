@@ -1,5 +1,6 @@
 package dev.andrea.acompaname_backend.schedule;
 
+import dev.andrea.acompaname_backend.demo.NoDisponibleEnDemo;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,17 +30,20 @@ public class SuscripcionCalendarioController {
         return ResponseEntity.ok(service.estado());
     }
 
+    @NoDisponibleEnDemo
     @PutMapping("")
     public ResponseEntity<SuscripcionCalendarioDTOResponse> vincular(
             @Valid @RequestBody VincularCalendarioDTORequest dto) {
         return ResponseEntity.ok(service.vincular(dto.url()));
     }
 
+    @NoDisponibleEnDemo
     @PostMapping("/sincronizar")
     public ResponseEntity<SuscripcionCalendarioDTOResponse> sincronizar() {
         return ResponseEntity.ok(service.sincronizarAhora());
     }
 
+    @NoDisponibleEnDemo
     @DeleteMapping("")
     public ResponseEntity<Void> desvincular() {
         service.desvincular();
