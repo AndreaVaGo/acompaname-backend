@@ -335,7 +335,7 @@ The request test fails above a p95 of 1.5 s. The login limit (5 per minute per I
 
 Activated with `SPRING_PROFILES_ACTIVE=prod`. It has **no default values** for secrets: if `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CALENDARIO_CLAVE`, `CAPTCHA_SECRET`, `MAIL_*` or `FRONTEND_URL` is missing, the application does not start, so development keys are never used by mistake. It also:
 
-- sets `ddl-auto=validate` (Hibernate only checks the tables; the **first** time, with an empty database, start once with `JPA_DDL_AUTO=update` and remove it afterwards),
+- sets `ddl-auto=validate` (Hibernate only checks the tables and never creates them: on a new, empty database run `docs/sql/schema-completo.sql` once, as explained in `docs/deployment.md`; do **not** start with `JPA_DDL_AUTO=update`),
 - hides error messages, stack traces and SQL, and logs at `INFO`,
 - enables the CAPTCHA and real SMTP email,
 - reads the real client IP from `X-Forwarded-For` only when it comes from a trusted proxy (`FORWARD_HEADERS_STRATEGY=native`), so the rate limit counts per person and not per proxy.
