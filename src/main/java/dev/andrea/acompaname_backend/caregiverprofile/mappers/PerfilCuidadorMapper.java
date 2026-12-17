@@ -115,14 +115,21 @@ public class PerfilCuidadorMapper {
     // Con la foto tal y como está guardada (para editar el propio perfil)
     public static PerfilCuidadorDTOResponse toDTO(PerfilCuidadorEntity entity, Double valoracionMedia,
             Long numValoraciones) {
-        return construir(entity, valoracionMedia, numValoraciones, entity.getFoto());
+        return construir(entity, valoracionMedia, numValoraciones, entity.getFoto(), true);
     }
 
     // Para las listas y los perfiles públicos: en vez de la imagen en Base64 (que puede pesar 300 KB por
     // persona) lleva la dirección donde pedirla, y el navegador la guarda en caché (ACOM-158)
     public static PerfilCuidadorDTOResponse toDTOPublico(PerfilCuidadorEntity entity, Double valoracionMedia,
             Long numValoraciones) {
-        return construir(entity, valoracionMedia, numValoraciones, direccionDeLaFoto(entity));
+        return toDTOPublico(entity, valoracionMedia, numValoraciones, true);
+    }
+
+    // Igual que el anterior, pero con la opción de no enseñar la tarifa ni el recargo.
+    // En la beta gratuita (pagos.activos = false) no se devuelven en las respuestas públicas (ACOM-305)
+    public static PerfilCuidadorDTOResponse toDTOPublico(PerfilCuidadorEntity entity, Double valoracionMedia,
+            Long numValoraciones, boolean mostrarTarifa) {
+        return construir(entity, valoracionMedia, numValoraciones, direccionDeLaFoto(entity), mostrarTarifa);
     }
 
     // Dirección de la foto, relativa a la API: /cuidadores/5/foto?v=1a2b3c.
@@ -140,12 +147,12 @@ public class PerfilCuidadorMapper {
     }
 
     private static PerfilCuidadorDTOResponse construir(PerfilCuidadorEntity entity, Double valoracionMedia,
-            Long numValoraciones, String foto) {
+            Long numValoraciones, String foto, boolean mostrarTarifa) {
         PerfilCuidadorDTOResponse dtoResponse = new PerfilCuidadorDTOResponse(
                 entity.getId(),
                 entity.getEspecialidad(),
                 entity.getAnosExperiencia(),
-                entity.getTarifaHora(),
+                mostrarTarifa ? entity.getTarifaHora() : null,
                 entity.getBio(),
                 entity.isTieneVehiculo(),
                 entity.isDisponibleAhora(),
@@ -161,7 +168,7 @@ public class PerfilCuidadorMapper {
                 gruposEdadALista(entity.getGruposEdad()),
                 titulacionesALista(entity.getTitulaciones()),
                 entity.getOtrasTitulaciones(),
-                entity.getRecargoPersonaExtra());
+                mostrarTarifa ? entity.getRecargoPersonaExtra() : null);
         return dtoResponse;
 
     }
