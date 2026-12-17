@@ -69,9 +69,9 @@ public class GuardiaDeClaveJwtTest {
     }
 
     @Test
-    void testLaClaveDeDesarrolloDelCodigoEsLaMismaQueLaDeApplicationProperties() throws IOException {
+    void testLaClaveDeDesarrolloDelCodigoEsLaMismaQueLaDeApplicationDevProperties() throws IOException {
         Properties propiedades = new Properties();
-        try (InputStream entrada = new ClassPathResource("application.properties").getInputStream()) {
+        try (InputStream entrada = new ClassPathResource("application-dev.properties").getInputStream()) {
             propiedades.load(entrada);
         }
 
