@@ -62,6 +62,9 @@ Things that must be true:
 * The administrator account is created at startup from `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Sign in,
   change the password from the web app, then remove `ADMIN_PASSWORD` from `.env`.
 * `FICHAJE_VERIFICAR_LUGAR` stays `false` until the privacy policy explains it.
+* The public demo is **off** by default. With `DEMO_ACTIVO=true` the app creates, at startup, one family and six
+  caregivers with invented data (emails `@demo.invalid`, no payments). `DEMO_PASSWORD` is then required (at least
+  12 characters): generate it on the server, never commit it. Without it the app does not start.
 
 ## Updating
 
