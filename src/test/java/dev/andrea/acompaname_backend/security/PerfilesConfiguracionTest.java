@@ -82,6 +82,23 @@ public class PerfilesConfiguracionTest {
         assertThat(prod.getProperty("cors.allowed-origins"), is(equalTo("${CORS_ORIGINS}")));
     }
 
+    // ---- Demostración pública (ACOM-309) ----
+
+    @Test
+    void testLaDemostracionEstaApagadaPorDefecto() throws IOException {
+        Properties comun = cargar("application.properties");
+
+        assertThat(comun.getProperty("demo.activo"), is(equalTo("${DEMO_ACTIVO:false}")));
+    }
+
+    @Test
+    void testLaContrasenaDeLaDemostracionNoTieneValorPorDefecto() throws IOException {
+        Properties comun = cargar("application.properties");
+
+        // Vacía por defecto: con la demostración activa y sin contraseña, la aplicación no arranca
+        assertThat(comun.getProperty("demo.password"), is(equalTo("${DEMO_PASSWORD:}")));
+    }
+
     @Test
     void testProduccionNoCambiaElPerfilPorDefecto() throws IOException {
         Properties prod = cargar("application-prod.properties");
