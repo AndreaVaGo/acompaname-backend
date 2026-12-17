@@ -128,9 +128,9 @@ $env:ADMIN_PASSWORD="choose-a-password"
 ./mvnw spring-boot:run
 ```
 
-5. **(Optional) Sample data for development.** With the `dev` profile the application creates one family, two caregivers with profiles, requests in several states and some payments. Nothing is duplicated on restart, and it never runs in production or in the tests.
+5. **(Optional) Sample data for development.** With the `datos-ejemplo` profile the application creates one family, two caregivers with profiles, requests in several states and some payments. Nothing is duplicated on restart, and it never runs in production or in the tests.
 ```bash
-SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
+SPRING_PROFILES_ACTIVE=dev,datos-ejemplo ./mvnw spring-boot:run
 ```
 Test users, all with password `Password123!`: `familia@test.com` (family), `cuidador@test.com` and `cuidadora@test.com` (caregivers).
 

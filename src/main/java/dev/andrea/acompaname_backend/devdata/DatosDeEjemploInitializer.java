@@ -33,11 +33,11 @@ import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
 // Datos de ejemplo SOLO para desarrollo: una familia, dos personas cuidadoras con perfil,
 // cuatro solicitudes (una de cada estado) y dos pagos. Así no hay que registrar usuarios a mano.
-// Solo se ejecuta si se arranca con el perfil "dev" (SPRING_PROFILES_ACTIVE=dev).
+// Solo se ejecuta si se pide a propósito el perfil "datos-ejemplo" (SPRING_PROFILES_ACTIVE=dev,datos-ejemplo).
 // Nunca se ejecuta en producción ni en los tests, porque ahí no está activo ese perfil.
 // Se ejecuta el tercero (Order 3), cuando RoleInitializer ya ha creado los roles.
 @Component
-@Profile("dev")
+@Profile("datos-ejemplo")
 @Order(3)
 public class DatosDeEjemploInitializer implements CommandLineRunner {
 
