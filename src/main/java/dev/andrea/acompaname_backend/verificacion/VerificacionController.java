@@ -1,5 +1,6 @@
 package dev.andrea.acompaname_backend.verificacion;
 
+import dev.andrea.acompaname_backend.demo.NoDisponibleEnDemo;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,6 +38,7 @@ public class VerificacionController {
     }
 
     // Solo personas cuidadoras: enviar (o reenviar) la referencia de una prueba
+    @NoDisponibleEnDemo
     @PutMapping("/{tipo}")
     public VerificacionDTOResponse enviar(@PathVariable TipoVerificacion tipo,
             @Valid @RequestBody EnviarVerificacionDTORequest dto) {
