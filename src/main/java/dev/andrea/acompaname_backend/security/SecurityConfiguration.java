@@ -49,6 +49,8 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/" + endpoint + "/login").permitAll()
                         // Segundo paso del login: aquí todavía no hay token, la persona llega con el código del correo
                         .requestMatchers(HttpMethod.POST, "/" + endpoint + "/login/verificar").permitAll()
+                        // Entrar a la demostración con un clic (solo existe si DEMO_ACTIVO=true, ACOM-309)
+                        .requestMatchers(HttpMethod.POST, "/" + endpoint + "/demo/sesion").permitAll()
                         .requestMatchers(HttpMethod.POST, "/" + endpoint + "/olvide-password").permitAll()
                         .requestMatchers(HttpMethod.POST, "/" + endpoint + "/restablecer-password").permitAll()
                         // Qué cuidadores tienen algo verificado: solo "sí/no", se ve sin iniciar sesión
