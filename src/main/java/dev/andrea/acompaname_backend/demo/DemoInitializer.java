@@ -196,7 +196,8 @@ public class DemoInitializer implements CommandLineRunner {
 
     // Una solicitud completada con valoración para las cinco primeras personas, una pendiente y una aceptada.
     // Sin pagos (la beta es gratuita) y sin nombre real de la persona cuidada
-    private void crearSolicitudesYValoraciones(UsuarioEntity familia, List<PerfilCuidadorEntity> perfiles) {
+    // Package-private: también la usa el reinicio nocturno (ReinicioDeLaDemo) para volver a dejar los datos de ejemplo
+    void crearSolicitudesYValoraciones(UsuarioEntity familia, List<PerfilCuidadorEntity> perfiles) {
         LocalDate hoy = LocalDate.now();
 
         for (int i = 0; i < PUNTUACIONES.length; i++) {
