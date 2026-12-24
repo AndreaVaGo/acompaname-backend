@@ -9,11 +9,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithAnonymousUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class SecurityValoracionesPublicasTest extends ContenedorMySqlAplicacion {
+public class SecurityValoracionesPublicasTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;
