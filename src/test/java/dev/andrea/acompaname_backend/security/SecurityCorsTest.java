@@ -10,11 +10,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class SecurityCorsTest extends ContenedorMySqlAplicacion {
+public class SecurityCorsTest extends ContenedorPostgresAplicacion {
 
     private static final String ORIGEN_PERMITIDO = "http://localhost:5173";
     private static final String ORIGEN_AJENO = "http://web-que-no-es-la-nuestra.com";
