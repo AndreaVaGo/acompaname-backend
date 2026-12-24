@@ -9,10 +9,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
+import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class SecurityCabecerasTest {
+public class SecurityCabecerasTest extends ContenedorMySqlAplicacion {
 
     @Autowired
     private MockMvc mockMvc;
