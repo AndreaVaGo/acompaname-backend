@@ -20,13 +20,13 @@ import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
 import dev.andrea.acompaname_backend.servicerequest.EstadoSolicitud;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// Prueba contra un MySQL real que los fichajes se guardan por solicitud, en orden y sin repetirse
+// Prueba contra un PostgreSQL real que los fichajes se guardan por solicitud, en orden y sin repetirse
 @DataJpaTest
-public class FichajeRepositoryIntegrationTest extends ContenedorMySqlRepositorios {
+public class FichajeRepositoryIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private FichajeRepository repository;
