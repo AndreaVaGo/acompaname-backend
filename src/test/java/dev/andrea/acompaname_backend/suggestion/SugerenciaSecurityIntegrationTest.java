@@ -22,13 +22,13 @@ import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.security.JwtService;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
-// La aplicación completa con MySQL de verdad: quién puede enviar sugerencias y quién puede leerlas.
+// La aplicación completa con PostgreSQL de verdad: quién puede enviar sugerencias y quién puede leerlas.
 // El límite de peticiones se sube a 1000 para que estos tests no lo alcancen.
 @SpringBootTest(properties = "rate-limit.max-requests=1000")
 @AutoConfigureMockMvc
-public class SugerenciaSecurityIntegrationTest extends ContenedorMySqlAplicacion {
+public class SugerenciaSecurityIntegrationTest extends ContenedorPostgresAplicacion {
 
     private static final String CUERPO = "{\"texto\":\"Me gustaría poder cambiar el color de la web\"}";
 

@@ -34,15 +34,15 @@ import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import tools.jackson.databind.ObjectMapper;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
-// La aplicación completa con un MySQL de verdad (Testcontainers): login, token y qué pasa
+// La aplicación completa con un PostgreSQL de verdad (Testcontainers): login, token y qué pasa
 // cuando el token está caducado, manipulado, o la persona cambia de rol o la bloquean.
 // El límite de peticiones se sube a 1000 para que los logins de estos tests no lo alcancen
 // (el límite real se prueba en SecurityLimiteIntegrationTest).
 @SpringBootTest(properties = "rate-limit.max-requests=1000")
 @AutoConfigureMockMvc
-public class SecurityJwtIntegrationTest extends ContenedorMySqlAplicacion {
+public class SecurityJwtIntegrationTest extends ContenedorPostgresAplicacion {
 
     private static final String EMAIL = "ana.jwt@test.com";
     private static final String PASSWORD = "Secreta123";

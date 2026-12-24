@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Value;
 
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
 // Si la petición NO llega desde un proxy de confianza, la cabecera X-Forwarded-For se ignora.
 // Aquí el único proxy de confianza es 10.1.1.1, así que la máquina del test (127.0.0.1) no lo es:
@@ -21,7 +21,7 @@ import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
         "server.tomcat.remoteip.internal-proxies=10\\.1\\.1\\.1",
         "rate-limit.max-requests=2",
         "rate-limit.window-seconds=30" })
-public class SecurityLimiteProxyNoConfiableIntegrationTest extends ContenedorMySqlAplicacion {
+public class SecurityLimiteProxyNoConfiableIntegrationTest extends ContenedorPostgresAplicacion {
 
     // Puerto aleatorio que Spring asigna al servidor del test
     @Value("${local.server.port}")

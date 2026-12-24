@@ -21,12 +21,12 @@ import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba contra un MySQL real (Testcontainers) la consulta de las cinco últimas valoraciones:
+// Prueba contra un PostgreSQL real (Testcontainers) la consulta de las cinco últimas valoraciones:
 // el orden y el límite de cinco los hace la base de datos.
 @DataJpaTest
-public class AdminValoracionesIntegrationTest extends ContenedorMySqlRepositorios {
+public class AdminValoracionesIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private UsuarioRepository usuarioRepository;

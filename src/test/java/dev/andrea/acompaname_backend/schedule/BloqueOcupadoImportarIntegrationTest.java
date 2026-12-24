@@ -24,15 +24,15 @@ import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.security.JwtService;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// La aplicación completa con MySQL de verdad: importar un calendario guarda los bloques,
+// La aplicación completa con PostgreSQL de verdad: importar un calendario guarda los bloques,
 // importarlo otra vez no los duplica y solo lo puede hacer una persona cuidadora.
 @SpringBootTest(properties = "rate-limit.max-requests=1000")
 @AutoConfigureMockMvc
-public class BloqueOcupadoImportarIntegrationTest extends ContenedorMySqlAplicacion {
+public class BloqueOcupadoImportarIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;

@@ -20,11 +20,11 @@ import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba contra un MySQL real (Testcontainers) la consulta que filtra las solicitudes por estado
+// Prueba contra un PostgreSQL real (Testcontainers) la consulta que filtra las solicitudes por estado
 @DataJpaTest
-public class AdminSolicitudesIntegrationTest extends ContenedorMySqlRepositorios {
+public class AdminSolicitudesIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private UsuarioRepository usuarioRepository;

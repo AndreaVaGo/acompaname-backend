@@ -32,17 +32,17 @@ import org.springframework.test.web.servlet.MvcResult;
 import dev.andrea.acompaname_backend.passwordreset.PasswordResetTokenRepository;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// ACOM-309: con la aplicación completa y un MySQL de verdad, una cuenta de la demostración no puede hacer las acciones
+// ACOM-309: con la aplicación completa y un PostgreSQL de verdad, una cuenta de la demostración no puede hacer las acciones
 // marcadas con @NoDisponibleEnDemo, una cuenta normal sí, y las acciones que enseñan el producto siguen permitidas.
 // Los id de las rutas (999999999) no existen a propósito: la comprobación se hace antes de llegar al controlador,
 // así que las acciones de una cuenta normal no llegan a tocar ningún dato.
 @SpringBootTest(properties = { "rate-limit.max-requests=1000", "geocoding.enabled=false" })
 @AutoConfigureMockMvc
-public class RestriccionesDemoIntegrationTest extends ContenedorMySqlAplicacion {
+public class RestriccionesDemoIntegrationTest extends ContenedorPostgresAplicacion {
 
     private static final String EMAIL_DEMO = "restricciones.demo@demo.invalid";
     private static final String EMAIL_NORMAL = "restricciones.normal@test.com";

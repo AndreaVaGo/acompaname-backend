@@ -23,15 +23,15 @@ import dev.andrea.acompaname_backend.review.ValoracionRepository;
 import dev.andrea.acompaname_backend.servicerequest.EstadoSolicitud;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import jakarta.persistence.EntityManager;
 
-// Prueba contra un MySQL real (Testcontainers) que la lista de cuidadores no sufre el problema N+1:
+// Prueba contra un PostgreSQL real (Testcontainers) que la lista de cuidadores no sufre el problema N+1:
 // se cuentan las consultas que lanza Hibernate (generate_statistics).
 @DataJpaTest(properties = "spring.jpa.properties.hibernate.generate_statistics=true")
-public class PerfilCuidadorListaIntegrationTest extends ContenedorMySqlRepositorios {
+public class PerfilCuidadorListaIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private PerfilCuidadorRepository repository;

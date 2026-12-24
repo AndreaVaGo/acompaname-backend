@@ -24,15 +24,15 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// La aplicación completa con MySQL de verdad: la foto se pide sin iniciar sesión (como el perfil),
+// La aplicación completa con PostgreSQL de verdad: la foto se pide sin iniciar sesión (como el perfil),
 // la lista no lleva la imagen y un perfil sin foto responde 404.
 @SpringBootTest(properties = { "rate-limit.max-requests=1000", "geocoding.enabled=false" })
 @AutoConfigureMockMvc
-public class PerfilCuidadorFotoSecurityIntegrationTest extends ContenedorMySqlAplicacion {
+public class PerfilCuidadorFotoSecurityIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;

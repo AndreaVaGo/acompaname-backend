@@ -33,17 +33,17 @@ import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.servicerequest.EstadoSolicitud;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// ACOM-309: prueba contra un MySQL real que los datos de la demostración se crean bien, no se duplican,
+// ACOM-309: prueba contra un PostgreSQL real que los datos de la demostración se crean bien, no se duplican,
 // no tocan a las personas reales y no arrancan sin contraseña.
 // Cada test se deshace al terminar (rollback), así que no deja datos en la base compartida.
 @DataJpaTest
 @Import(DemoInitializer.class)
 @TestPropertySource(properties = { "demo.activo=true", "demo.password=clave-demo-de-prueba-123" })
-public class DemoInitializerIntegrationTest extends ContenedorMySqlRepositorios {
+public class DemoInitializerIntegrationTest extends ContenedorPostgresRepositorios {
 
     private static final String PASSWORD_DE_PRUEBA = "clave-demo-de-prueba-123";
 

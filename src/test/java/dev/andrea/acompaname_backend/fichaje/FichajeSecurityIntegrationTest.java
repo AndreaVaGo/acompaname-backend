@@ -27,15 +27,15 @@ import dev.andrea.acompaname_backend.security.JwtService;
 import dev.andrea.acompaname_backend.servicerequest.EstadoSolicitud;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// La aplicación completa con MySQL de verdad: solo la persona cuidadora de la solicitud ficha,
+// La aplicación completa con PostgreSQL de verdad: solo la persona cuidadora de la solicitud ficha,
 // la familia y la persona cuidadora ven los fichajes, y nadie más.
 @SpringBootTest(properties = { "rate-limit.max-requests=1000", "geocoding.enabled=false", "fichaje.verificar-lugar=true" })
 @AutoConfigureMockMvc
-public class FichajeSecurityIntegrationTest extends ContenedorMySqlAplicacion {
+public class FichajeSecurityIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;

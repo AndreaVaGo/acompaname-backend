@@ -3,6 +3,7 @@ package dev.andrea.acompaname_backend.user;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.Locale;
 import java.util.Set;
 
 import dev.andrea.acompaname_backend.role.RoleEntity;
@@ -16,6 +17,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -86,6 +88,21 @@ public class UsuarioEntity {
     void asignarFechaAlta() {
         if (fechaAlta == null) {
             fechaAlta = LocalDateTime.now();
+        }
+        normalizarEmail();
+    }
+
+    @PreUpdate
+    void alActualizar() {
+        normalizarEmail();
+    }
+
+    // El correo se guarda siempre en minúsculas y sin espacios. MySQL trataba "Ana@x.com" y "ana@x.com" como el
+    // mismo correo y PostgreSQL no; así dos personas no pueden registrarse con el mismo correo escrito distinto.
+    // Las búsquedas (UsuarioRepository.findByEmail) también pasan el correo a minúsculas.
+    private void normalizarEmail() {
+        if (email != null) {
+            email = email.trim().toLowerCase(Locale.ROOT);
         }
     }
 

@@ -33,9 +33,9 @@ public class ReinicioDeLaDemo {
 
     private static final Logger log = LoggerFactory.getLogger(ReinicioDeLaDemo.class);
 
-    private static final String USUARIOS_DEMO = "SELECT u.id FROM usuarios u WHERE u.es_demo = 1";
+    private static final String USUARIOS_DEMO = "SELECT u.id FROM usuarios u WHERE u.es_demo = true";
     private static final String PERFILES_DEMO = "SELECT p.id FROM perfilcuidadores p "
-            + "JOIN usuarios u ON u.id = p.usuario_id WHERE u.es_demo = 1";
+            + "JOIN usuarios u ON u.id = p.usuario_id WHERE u.es_demo = true";
     // Las solicitudes en las que participa una cuenta demo (como familia o como persona cuidadora)
     private static final String CONDICION_SOLICITUDES = "familia_id IN (" + USUARIOS_DEMO + ") "
             + "OR cuidador_id IN (" + PERFILES_DEMO + ")";

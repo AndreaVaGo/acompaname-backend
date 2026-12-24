@@ -17,16 +17,16 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorEntity;
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import jakarta.persistence.EntityManager;
 
-// Prueba contra un MySQL real (Testcontainers) que cargar la lista de solicitudes no sufre el problema N+1:
+// Prueba contra un PostgreSQL real (Testcontainers) que cargar la lista de solicitudes no sufre el problema N+1:
 // las personas de cada solicitud se cargan todas juntas, así que las consultas no crecen con el número
 // de solicitudes (se cuentan con generate_statistics).
 @DataJpaTest(properties = "spring.jpa.properties.hibernate.generate_statistics=true")
-public class SolicitudListaIntegrationTest extends ContenedorMySqlRepositorios {
+public class SolicitudListaIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private SolicitudRepository repository;

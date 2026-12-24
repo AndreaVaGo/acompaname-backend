@@ -14,12 +14,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
 
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
-// Con MySQL de verdad: la base de datos no deja guardar dos usuarios con el mismo email,
+// Con PostgreSQL de verdad: la base de datos no deja guardar dos usuarios con el mismo email,
 // aunque la comprobación del código no se ejecute (dos registros a la vez).
 @SpringBootTest(properties = { "rate-limit.max-requests=1000", "geocoding.enabled=false" })
-public class UsuarioEmailUnicoIntegrationTest extends ContenedorMySqlAplicacion {
+public class UsuarioEmailUnicoIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private UsuarioRepository repository;

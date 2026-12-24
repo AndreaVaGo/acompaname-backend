@@ -45,7 +45,7 @@ import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionNotFound;
 
 // Tests de los casos de error y de seguridad de SolicitudServiceImpl:
 // que no existe (404), que no es tuya (403) y que solo veo mis solicitudes.
-// Qué fechas se cruzan lo decide la consulta del repositorio (probada con MySQL real
+// Qué fechas se cruzan lo decide la consulta del repositorio (probada con PostgreSQL real
 // en SolicitudRepositoryIntegrationTest); aquí se prueba qué hace el servicio con su respuesta.
 @ExtendWith(MockitoExtension.class)
 public class SolicitudServiceImplErroresTest {

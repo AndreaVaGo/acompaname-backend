@@ -25,17 +25,17 @@ import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.servicerequest.EstadoSolicitud;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// Prueba contra un MySQL real que los datos de ejemplo de desarrollo se crean bien,
+// Prueba contra un PostgreSQL real que los datos de ejemplo de desarrollo se crean bien,
 // no se duplican al ejecutarlos otra vez y solo existen con el perfil "datos-ejemplo".
 // Cada test se deshace al terminar (rollback), así que no deja datos en la base compartida.
 @DataJpaTest
 @ActiveProfiles({ "dev", "datos-ejemplo" })
 @Import(DatosDeEjemploInitializer.class)
-public class DatosDeEjemploInitializerIntegrationTest extends ContenedorMySqlRepositorios {
+public class DatosDeEjemploInitializerIntegrationTest extends ContenedorPostgresRepositorios {
 
     @TestConfiguration
     static class Configuracion {
