@@ -14,10 +14,10 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import jakarta.persistence.EntityManager;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
 @DataJpaTest
-public class PerfilCuidadorGruposEdadIntegrationTest extends ContenedorMySqlRepositorios {
+public class PerfilCuidadorGruposEdadIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private PerfilCuidadorRepository repository;
