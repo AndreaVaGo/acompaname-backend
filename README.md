@@ -8,7 +8,7 @@ This repository contains the **REST API**, built with **Spring Boot**. The Vue.j
 
 Final project of the Full Stack Web Development bootcamp (850 h) at **Factoría F5 — Digital Academy**.
 
-![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F) ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1) ![Docker](https://img.shields.io/badge/Docker-compose-2496ED) ![Tests](https://img.shields.io/badge/tests-1277-success)
+![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1) ![Docker](https://img.shields.io/badge/Docker-compose-2496ED) ![Tests](https://img.shields.io/badge/tests-1277-success)
 
 > [!TIP]
 > 📚 **Full documentation is in the [project wiki](https://github.com/AndreaVaGo/acompaname-backend/wiki).** This README has what you need to understand, run and test the back end; the details (architecture, data model, endpoints, security, tests, diagrams and decisions) are in the wiki.
@@ -68,7 +68,7 @@ Final project of the Full Stack Web Development bootcamp (850 h) at **Factoría 
 | 🍃 Framework | Spring Boot 4.1.1 |
 | 🔐 Security | Spring Security, JWT (OAuth2 resource server), BCrypt |
 | 🗃️ Persistence | Spring Data JPA / Hibernate |
-| 🐬 Database | MySQL 8.0 (Docker) |
+| 🐘 Database | PostgreSQL 16 (Docker) |
 | 🔨 Build | Maven (wrapper included) |
 | ✂️ Less boilerplate | Lombok |
 | 🧪 Testing | JUnit 5, Mockito, MockMvc, Testcontainers, JaCoCo |
@@ -90,7 +90,7 @@ Final project of the Full Stack Web Development bootcamp (850 h) at **Factoría 
 - Git
 
 > [!IMPORTANT]
-> Docker must be running before you start the application or run the tests: both need the database (the integration tests start their own MySQL with Testcontainers).
+> Docker must be running before you start the application or run the tests: both need the database (the integration tests start their own PostgreSQL with Testcontainers).
 
 ### Steps
 
@@ -104,7 +104,7 @@ cd acompaname-backend
 ```bash
 docker compose up -d
 ```
-This creates a MySQL container (`acompaname-mysql`) with the database `acompaname_db` on port `3306`.
+This creates a PostgreSQL container (`acompaname-postgres`) with the database `acompaname_db` on port `5432`.
 
 3. **Run the application**
 ```bash
@@ -154,9 +154,8 @@ cp .env.example .env
 
 | Variable | Default | What it is for |
 |---|---|---|
-| `DB_HOST`, `DB_PORT`, `DB_NAME` | `localhost`, `3306`, `acompaname_db` | Database location |
+| `DB_HOST`, `DB_PORT`, `DB_NAME` | `localhost`, `5432`, `acompaname_db` | Database location |
 | `DB_USER`, `DB_PASSWORD` | `acompaname_user`, `acompaname_pass` | Database credentials |
-| `DB_ROOT_PASSWORD` | `root` | MySQL root password (Docker Compose only) |
 | `JPA_DDL_AUTO` | `update` | How Hibernate handles tables (`validate` in production) |
 | `SHOW_SQL` | `false` | Print the SQL Hibernate runs |
 | `CORS_ORIGINS` | `http://localhost:5173` | Front-end origin(s) allowed to call the API (comma separated) |
@@ -285,7 +284,7 @@ The suite has **1,277 tests** (last full run) covering business logic, the HTTP 
 | 🧩 Services (Mockito) | Business rules and errors of each module |
 | 🌐 Controllers (MockMvc) | Status codes and JSON of every endpoint |
 | 🧱 Entities, mappers and DTOs | Constructors, accessors and conversions |
-| 🐳 Integration (Testcontainers) | Repositories and full requests against a real MySQL, including access rules and ownership |
+| 🐳 Integration (Testcontainers) | Repositories and full requests against a real PostgreSQL, including access rules and ownership |
 | 🛡️ Security | Roles, blocked accounts, rate limiting, CAPTCHA enabled/disabled, production profile |
 | 🧯 Exceptions | Every error is translated to the right HTTP code |
 
@@ -293,7 +292,7 @@ The suite has **1,277 tests** (last full run) covering business logic, the HTTP 
 ./mvnw test
 ```
 
-Running everything is slow because some tests start MySQL with Docker. While developing, run a group or a single test:
+Running everything is slow because some tests start PostgreSQL with Docker. While developing, run a group or a single test:
 
 ```bash
 ./mvnw test -Dtest='Solicitud*Test'
@@ -301,7 +300,7 @@ Running everything is slow because some tests start MySQL with Docker. While dev
 ./mvnw test -Dtest=SolicitudServiceImplHorasTest#methodName
 ```
 
-The integration tests share two MySQL containers (one for repository tests and one for full-application tests, in `src/test/java/.../support`), so Docker starts only two databases per run. Run the full suite once before merging.
+The integration tests share two PostgreSQL containers (one for repository tests and one for full-application tests, in `src/test/java/.../support`), so Docker starts only two databases per run. Run the full suite once before merging.
 
 Coverage is measured with **JaCoCo**: 98 % of instructions and 95 % of branches at the last measurement (the required minimum was 70 %).
 
@@ -359,7 +358,7 @@ The design went from sketches to wireframes, mockups and a prototype, for mobile
 - ✅ **Rules in one place:** request state transitions in `EstadoSolicitud`, age groups in the `GrupoEdad` enum, the amount in `CalculoDeImporte`.
 - ✅ **Amounts calculated by the server**, never accepted from the client.
 - ✅ **Optional collaborators behind an interface** (email, CAPTCHA, geocoding), with a disabled implementation for development and tests.
-- ✅ **Real-MySQL integration tests (Testcontainers)** for what mocks cannot catch, such as Hibernate session problems at startup.
+- ✅ **Real-PostgreSQL integration tests (Testcontainers)** for what mocks cannot catch, such as Hibernate session problems at startup.
 - ✅ **Administrator created from environment variables**, with no credentials in the code or the repository.
 
 👉 All decisions with their reasons: [Decisions and roadmap](https://github.com/AndreaVaGo/acompaname-backend/wiki/Decisiones-y-roadmap).
