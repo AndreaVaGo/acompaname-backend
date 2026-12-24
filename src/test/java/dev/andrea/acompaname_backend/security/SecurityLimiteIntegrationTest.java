@@ -14,13 +14,13 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import dev.andrea.acompaname_backend.auth.LoginDTORequest;
 import tools.jackson.databind.ObjectMapper;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
-// La aplicación completa con un MySQL de verdad. Se baja el límite a 2 intentos cada
+// La aplicación completa con un PostgreSQL de verdad. Se baja el límite a 2 intentos cada
 // 2 segundos para poder comprobarlo sin esperar un minuto entero.
 @SpringBootTest(properties = { "rate-limit.max-requests=2", "rate-limit.window-seconds=2" })
 @AutoConfigureMockMvc
-public class SecurityLimiteIntegrationTest extends ContenedorMySqlAplicacion {
+public class SecurityLimiteIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;
