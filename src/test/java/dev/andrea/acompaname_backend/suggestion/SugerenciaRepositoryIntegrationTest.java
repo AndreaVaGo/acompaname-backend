@@ -14,11 +14,11 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba el orden de las sugerencias contra un MySQL real (Testcontainers)
+// Prueba el orden de las sugerencias contra un PostgreSQL real (Testcontainers)
 @DataJpaTest
-public class SugerenciaRepositoryIntegrationTest extends ContenedorMySqlRepositorios {
+public class SugerenciaRepositoryIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private SugerenciaRepository repository;
