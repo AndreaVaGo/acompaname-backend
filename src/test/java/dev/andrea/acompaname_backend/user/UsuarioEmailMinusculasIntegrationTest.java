@@ -8,13 +8,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
 // ACOM-311: PostgreSQL distingue mayúsculas y MySQL no. Los correos se guardan siempre en minúsculas
 // y se buscan en minúsculas, para que "Ana@Test.com" y "ana@test.com" sean la misma cuenta.
 // Cada test se deshace al terminar (rollback).
 @DataJpaTest
-public class UsuarioEmailMinusculasIntegrationTest extends ContenedorMySqlRepositorios {
+public class UsuarioEmailMinusculasIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private UsuarioRepository repository;
