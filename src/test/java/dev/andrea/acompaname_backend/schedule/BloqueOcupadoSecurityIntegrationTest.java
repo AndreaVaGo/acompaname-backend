@@ -26,15 +26,15 @@ import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.security.JwtService;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// La aplicación completa con MySQL de verdad: solo las personas cuidadoras usan su calendario
+// La aplicación completa con PostgreSQL de verdad: solo las personas cuidadoras usan su calendario
 // y nadie puede borrar los bloques de otra persona.
 @SpringBootTest(properties = "rate-limit.max-requests=1000")
 @AutoConfigureMockMvc
-public class BloqueOcupadoSecurityIntegrationTest extends ContenedorMySqlAplicacion {
+public class BloqueOcupadoSecurityIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;
