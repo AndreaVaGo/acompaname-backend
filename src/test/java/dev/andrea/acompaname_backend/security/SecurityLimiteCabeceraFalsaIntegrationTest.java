@@ -11,14 +11,14 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import dev.andrea.acompaname_backend.auth.LoginDTORequest;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import tools.jackson.databind.ObjectMapper;
 
 // Sin la configuración del proxy (que solo se activa en producción), la cabecera X-Forwarded-For
 // no se tiene en cuenta: quien intente saltarse el límite cambiándola sigue contando como la misma IP.
 @SpringBootTest(properties = { "rate-limit.max-requests=2", "rate-limit.window-seconds=30" })
 @AutoConfigureMockMvc
-public class SecurityLimiteCabeceraFalsaIntegrationTest extends ContenedorMySqlAplicacion {
+public class SecurityLimiteCabeceraFalsaIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;
