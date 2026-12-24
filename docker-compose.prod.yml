@@ -1,37 +1,36 @@
-# Despliegue de PRODUCCIÓN de Acompáñame: MySQL + back (Spring Boot) + Caddy (HTTPS).
+# Despliegue de PRODUCCIÓN de Acompáñame: PostgreSQL + back (Spring Boot) + Caddy (HTTPS).
 # Guía completa: docs/deployment.md
 #
 # Uso (en el servidor):
 #   cp .env.prod.example .env      # y rellenar TODOS los valores
 #   docker compose -f docker-compose.prod.yml up -d --build
 #
-# Solo Caddy (puertos 80 y 443) es accesible desde internet. MySQL y el back viven en una red
-# interna de Docker: el puerto 3306 NO se publica.
+# Solo Caddy (puertos 80 y 443) es accesible desde internet. PostgreSQL y el back viven en una red
+# interna de Docker: el puerto 5432 NO se publica.
 name: acompaname-prod
 
 services:
-  mysql:
-    image: mysql:8.0
+  postgres:
+    image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Define DB_ROOT_PASSWORD en .env}
-      MYSQL_DATABASE: ${DB_NAME:-acompaname_db}
-      MYSQL_USER: ${DB_USER:?Define DB_USER en .env}
-      MYSQL_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      POSTGRES_DB: ${DB_NAME:-acompaname_db}
+      POSTGRES_USER: ${DB_USER:?Define DB_USER en .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
       TZ: Europe/Madrid
     volumes:
-      - mysql_data:/var/lib/mysql
-      # Solo la PRIMERA vez (con el volumen vacío), MySQL ejecuta este script y crea las tablas.
+      - postgres_data:/var/lib/postgresql/data
+      # Solo la PRIMERA vez (con el volumen vacío), PostgreSQL ejecuta este script y crea las tablas.
       # Después no se vuelve a ejecutar. Los cambios de esquema se aplican a mano (docs/sql/)
       - ./docs/sql/schema-completo.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
-      # 127.0.0.1 (por red) y no "localhost" (por socket): durante la inicialización MySQL solo
-      # escucha por socket, y así no se da por listo antes de haber creado las tablas
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      # Con el servidor temporal de la inicialización (solo por socket) pg_isready por red falla:
+      # así no se da por listo antes de haber creado las tablas
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 10s
       timeout: 5s
       retries: 12
-      start_period: 40s
+      start_period: 30s
     logging: &logs
       driver: json-file
       options:
@@ -44,13 +43,13 @@ services:
     image: acompaname-backend:latest
     restart: unless-stopped
     depends_on:
-      mysql:
+      postgres:
         condition: service_healthy
-    # Sin límite, la JVM calcularía su memoria sobre TODA la del servidor y dejaría sin ella a MySQL
+    # Sin límite, la JVM calcularía su memoria sobre TODA la del servidor y dejaría sin ella a PostgreSQL
     mem_limit: ${BACKEND_MEM_LIMIT:-768m}
     environment:
       # SPRING_PROFILES_ACTIVE=prod ya viene en la imagen. Sin JPA_DDL_AUTO: queda en "validate"
-      DB_HOST: mysql
+      DB_HOST: postgres
       DB_NAME: ${DB_NAME:-acompaname_db}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -100,7 +99,7 @@ services:
     networks: [interna]
 
 volumes:
-  mysql_data:
+  postgres_data:
   caddy_data:
   caddy_config:
 
