@@ -35,15 +35,15 @@ import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.schedule.exceptions.BloqueOcupadoExceptionFechaInvalida;
 import dev.andrea.acompaname_backend.security.JwtService;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// La aplicación completa con MySQL de verdad y un descargador falso (no se toca internet):
+// La aplicación completa con PostgreSQL de verdad y un descargador falso (no se toca internet):
 // vincular, sincronizar y desvincular, y que solo lo pueda usar una persona cuidadora.
 @SpringBootTest(properties = "rate-limit.max-requests=1000")
 @AutoConfigureMockMvc
-public class SuscripcionCalendarioIntegrationTest extends ContenedorMySqlAplicacion {
+public class SuscripcionCalendarioIntegrationTest extends ContenedorPostgresAplicacion {
 
     private static final String RUTA = "/api/v1/bloques-ocupados/suscripcion";
     private static final String URL = "https://calendar.google.com/calendar/ical/x/private-abc/basic.ics";
