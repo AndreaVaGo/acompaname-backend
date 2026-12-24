@@ -13,15 +13,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.dao.DataIntegrityViolationException;
 
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import jakarta.persistence.EntityManager;
 
-// Prueba contra un MySQL real que los tokens se buscan por su hash, el hash no se repite
+// Prueba contra un PostgreSQL real que los tokens se buscan por su hash, el hash no se repite
 // y al borrar a una persona se borran sus tokens.
 @DataJpaTest
-public class PasswordResetTokenRepositoryIntegrationTest extends ContenedorMySqlRepositorios {
+public class PasswordResetTokenRepositoryIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private PasswordResetTokenRepository repository;
