@@ -38,17 +38,17 @@ import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.suggestion.SugerenciaEntity;
 import dev.andrea.acompaname_backend.suggestion.SugerenciaRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// ACOM-309 (parte 3): contra un MySQL real, el reinicio nocturno borra lo que hacen los visitantes en la demostración,
+// ACOM-309 (parte 3): contra un PostgreSQL real, el reinicio nocturno borra lo que hacen los visitantes en la demostración,
 // vuelve a dejar los ejemplos, conserva las cuentas y no toca a las personas reales.
 // Cada test se deshace al terminar (rollback), así que no deja datos en la base compartida.
 @DataJpaTest
 @Import({ DemoInitializer.class, ReinicioDeLaDemo.class })
 @TestPropertySource(properties = { "demo.activo=true", "demo.password=clave-demo-de-prueba-123" })
-public class ReinicioDeLaDemoIntegrationTest extends ContenedorMySqlRepositorios {
+public class ReinicioDeLaDemoIntegrationTest extends ContenedorPostgresRepositorios {
 
     @TestConfiguration
     static class Configuracion {
