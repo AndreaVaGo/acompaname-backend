@@ -19,13 +19,13 @@ import dev.andrea.acompaname_backend.passwordreset.PasswordResetTokenEntity;
 import dev.andrea.acompaname_backend.passwordreset.PasswordResetTokenRepository;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// Con MySQL de verdad: la consulta de borrado funciona y solo se llevan lo caducado
+// Con PostgreSQL de verdad: la consulta de borrado funciona y solo se llevan lo caducado
 @SpringBootTest(properties = { "rate-limit.max-requests=1000", "geocoding.enabled=false" })
-public class LimpiezaDeCaducadosIntegrationTest extends ContenedorMySqlAplicacion {
+public class LimpiezaDeCaducadosIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private LimpiezaDeCaducados limpieza;
