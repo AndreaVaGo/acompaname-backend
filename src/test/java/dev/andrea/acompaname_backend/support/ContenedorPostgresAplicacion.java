@@ -8,7 +8,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 // crea los roles FAMILIA, CUIDADOR y ADMIN, y los tests de repositorio crean los suyos propios.
 // Si compartieran base de datos se encontrarían roles repetidos.
 // Se arranca una sola vez y se comparte entre las clases que extienden de esta.
-public abstract class ContenedorMySqlAplicacion {
+public abstract class ContenedorPostgresAplicacion {
 
     @ServiceConnection
     protected static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16")
