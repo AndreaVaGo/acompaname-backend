@@ -12,10 +12,11 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithAnonymousUser;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class SecurityAdminTest {
+public class SecurityAdminTest extends ContenedorMySqlAplicacion {
 
     @Autowired
     private MockMvc mockMvc;
