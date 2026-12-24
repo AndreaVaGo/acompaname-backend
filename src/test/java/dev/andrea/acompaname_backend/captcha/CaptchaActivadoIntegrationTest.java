@@ -16,7 +16,7 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 
 import dev.andrea.acompaname_backend.auth.LoginDTORequest;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.dtos.UsuarioDTORequest;
 import tools.jackson.databind.ObjectMapper;
 
@@ -25,7 +25,7 @@ import tools.jackson.databind.ObjectMapper;
 @SpringBootTest(properties = { "captcha.enabled=true", "captcha.secret=clave-de-prueba",
         "rate-limit.max-requests=1000" })
 @AutoConfigureMockMvc
-public class CaptchaActivadoIntegrationTest extends ContenedorMySqlAplicacion {
+public class CaptchaActivadoIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;
