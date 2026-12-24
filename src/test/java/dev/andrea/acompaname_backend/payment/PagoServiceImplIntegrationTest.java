@@ -27,14 +27,14 @@ import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba el pago con el servicio de verdad y un MySQL real (Testcontainers), sin mocks.
+// Prueba el pago con el servicio de verdad y un PostgreSQL real (Testcontainers), sin mocks.
 // El pago no se crea desde el servicio de pagos: lo crea el servicio de solicitudes al completarla
 // (se prueba en SolicitudServiceImplPagoIntegrationTest). Aquí se comprueba que pagar no cambia el importe.
 @DataJpaTest
 @Import(PagoServiceImpl.class)
-public class PagoServiceImplIntegrationTest extends ContenedorMySqlRepositorios {
+public class PagoServiceImplIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private PagoServiceImpl service;
