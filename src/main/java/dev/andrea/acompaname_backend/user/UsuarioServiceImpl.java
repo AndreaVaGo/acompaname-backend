@@ -145,7 +145,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     public UsuarioDTOResponse update(Long id, UsuarioDTORequest dto) {
         UsuarioEntity usuarioExistente = findEntityById(id);
         verificarPropietario(usuarioExistente);
-        boolean cambiaDeEmail = !usuarioExistente.getEmail().equals(dto.email());
+        boolean cambiaDeEmail = !usuarioExistente.getEmail().equalsIgnoreCase(dto.email());
         if (cambiaDeEmail && repository.findByEmail(dto.email()).isPresent()) {
             throw new UsuarioExceptionEmailDuplicado(
                     "No ha sido posible completar la actualización con los datos proporcionados.");
@@ -199,7 +199,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     public UsuarioDTOResponse actualizarContacto(Long id, ActualizarContactoDTO dto) {
         UsuarioEntity usuario = findEntityById(id);
         verificarPropietario(usuario);
-        boolean cambiaDeEmail = !usuario.getEmail().equals(dto.email());
+        boolean cambiaDeEmail = !usuario.getEmail().equalsIgnoreCase(dto.email());
         if (cambiaDeEmail && repository.findByEmail(dto.email()).isPresent()) {
             throw new UsuarioExceptionEmailDuplicado(
                     "No ha sido posible completar la actualización con los datos proporcionados.");

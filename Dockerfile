@@ -31,7 +31,7 @@ ENV JAVA_OPTS="-XX:MaxRAMPercentage=75 -Duser.timezone=Europe/Madrid"
 
 EXPOSE 8080
 
-# "liveness" no mira la base de datos: si MySQL se cae, Docker no reinicia la aplicación en bucle
+# "liveness" no mira la base de datos: si PostgreSQL se cae, Docker no reinicia la aplicación en bucle
 HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
   CMD wget -q -O /dev/null http://localhost:8080/actuator/health/liveness || exit 1
 

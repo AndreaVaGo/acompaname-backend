@@ -34,12 +34,12 @@ import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.suggestion.SugerenciaEntity;
 import dev.andrea.acompaname_backend.suggestion.SugerenciaRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
-// Con MySQL de verdad: borrar la cuenta de una persona que tiene historial (solicitudes, mensajes...)
+// Con PostgreSQL de verdad: borrar la cuenta de una persona que tiene historial (solicitudes, mensajes...)
 // ya no choca con las claves foráneas, y la otra parte conserva su historial.
 @SpringBootTest(properties = { "rate-limit.max-requests=1000", "geocoding.enabled=false" })
-public class AnonimizadorDeCuentaIntegrationTest extends ContenedorMySqlAplicacion {
+public class AnonimizadorDeCuentaIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private AnonimizadorDeCuenta anonimizador;

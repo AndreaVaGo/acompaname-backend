@@ -26,7 +26,7 @@ import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptio
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
 // Tests de la búsqueda de cuidadores ocupados en unas fechas y horas (para filtrar en la búsqueda de la familia).
-// Qué días se cruzan lo decide la consulta del repositorio, que se prueba con MySQL real
+// Qué días se cruzan lo decide la consulta del repositorio, que se prueba con PostgreSQL real
 // en SolicitudRepositoryIntegrationTest. Aquí se prueba lo que hace el servicio: comprobar también las horas.
 @ExtendWith(MockitoExtension.class)
 public class SolicitudServiceImplOcupadosTest {

@@ -19,12 +19,12 @@ import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba la consulta findByParticipante contra un MySQL real (Testcontainers),
+// Prueba la consulta findByParticipante contra un PostgreSQL real (Testcontainers),
 // porque un test con mocks no puede comprobar un filtro que hace la base de datos.
 @DataJpaTest
-public class PagoRepositoryIntegrationTest extends ContenedorMySqlRepositorios {
+public class PagoRepositoryIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private PagoRepository repository;

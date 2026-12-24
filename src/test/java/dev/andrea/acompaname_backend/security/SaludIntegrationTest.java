@@ -15,13 +15,13 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
-// La aplicación completa con MySQL de verdad: el hosting puede comprobar la salud sin iniciar sesión,
+// La aplicación completa con PostgreSQL de verdad: el hosting puede comprobar la salud sin iniciar sesión,
 // y eso es lo único de actuator que está abierto.
 @SpringBootTest(properties = { "rate-limit.max-requests=1000", "geocoding.enabled=false" })
 @AutoConfigureMockMvc
-public class SaludIntegrationTest extends ContenedorMySqlAplicacion {
+public class SaludIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;
@@ -44,7 +44,7 @@ public class SaludIntegrationTest extends ContenedorMySqlAplicacion {
 
         assertThat(cuerpo, is(not(containsString("components"))));
         assertThat(cuerpo, is(not(containsString("db"))));
-        assertThat(cuerpo, is(not(containsString("MySQL"))));
+        assertThat(cuerpo, is(not(containsString("PostgreSQL"))));
         assertThat(cuerpo, is(not(containsString("diskSpace"))));
     }
 

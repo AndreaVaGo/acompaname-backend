@@ -29,12 +29,12 @@ import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba contra un MySQL real (Testcontainers) las consultas que usa el panel del administrador:
+// Prueba contra un PostgreSQL real (Testcontainers) las consultas que usa el panel del administrador:
 // los conteos, las sumas y las medias las hace la base de datos, y un mock no puede comprobarlas.
 @DataJpaTest
-public class AdminConsultasIntegrationTest extends ContenedorMySqlRepositorios {
+public class AdminConsultasIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private UsuarioRepository usuarioRepository;

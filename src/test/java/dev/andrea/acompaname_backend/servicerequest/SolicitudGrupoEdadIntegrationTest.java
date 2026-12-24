@@ -18,11 +18,11 @@ import dev.andrea.acompaname_backend.globals.GrupoEdad;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import jakarta.persistence.EntityManager;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Comprueba contra un MySQL real que el grupo de edad de la solicitud se guarda y se lee bien
+// Comprueba contra un PostgreSQL real que el grupo de edad de la solicitud se guarda y se lee bien
 @DataJpaTest
-public class SolicitudGrupoEdadIntegrationTest extends ContenedorMySqlRepositorios {
+public class SolicitudGrupoEdadIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private SolicitudRepository repository;

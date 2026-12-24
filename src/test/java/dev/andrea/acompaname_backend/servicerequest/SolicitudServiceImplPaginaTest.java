@@ -37,7 +37,7 @@ import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
 // Tests de la lista de solicitudes por páginas. El orden y el filtro por usuario los hace la base de datos
-// (se prueban con MySQL real en SolicitudRepositoryIntegrationTest); aquí, lo que decide el servicio.
+// (se prueban con PostgreSQL real en SolicitudRepositoryIntegrationTest); aquí, lo que decide el servicio.
 @ExtendWith(MockitoExtension.class)
 public class SolicitudServiceImplPaginaTest {
     @Mock

@@ -3,12 +3,12 @@
 How to run the Acompáñame back end on a server with Docker Compose.
 
 ```
-Internet ──► Caddy (80/443, HTTPS) ──► back (Spring Boot, :8080)  ──► MySQL (:3306)
+Internet ──► Caddy (80/443, HTTPS) ──► back (Spring Boot, :8080)  ──► PostgreSQL (:5432)
                  only /api/*             internal network only        internal network only
 ```
 
-Only Caddy is reachable from the internet. MySQL and the back end live on an internal Docker
-network: port 3306 is **not** published, and `/actuator/health` is **not** proxied.
+Only Caddy is reachable from the internet. PostgreSQL and the back end live on an internal Docker
+network: port 5432 is **not** published, and `/actuator/health` is **not** proxied.
 
 The front end is deployed separately (Cloudflare Pages) and talks to `https://<API_DOMAIN>/api/v1`.
 
@@ -17,17 +17,17 @@ The front end is deployed separately (Cloudflare Pages) and talks to `https://<A
 | File | What it is |
 | --- | --- |
 | `Dockerfile` | Builds the back-end image (always starts with the `prod` profile). |
-| `docker-compose.prod.yml` | MySQL + back end + Caddy. |
+| `docker-compose.prod.yml` | PostgreSQL + back end + Caddy. |
 | `deploy/Caddyfile` | HTTPS and reverse proxy for `/api/*` only. |
 | `.env.prod.example` | Every variable the production profile needs. Copy it to `.env` on the server. |
-| `docs/sql/schema-completo.sql` | Full schema. MySQL runs it the first time the data volume is empty. |
-| `deploy/backup-mysql.sh` | Daily `mysqldump` backup with 14-day retention (reads `.env`, or `ENV_FILE=<file>`). |
+| `docs/sql/schema-completo.sql` | Full schema. PostgreSQL runs it the first time the data volume is empty. |
+| `deploy/backup-postgres.sh` | Daily `pg_dump` backup with 14-day retention (reads `.env`, or `ENV_FILE=<file>`). |
 
 ## Server requirements
 
 * Linux with Docker Engine and the Compose plugin (`docker compose version`).
 * Ports 80 and 443 open (firewall and, on Oracle Cloud, the VCN security list).
-* RAM: **2 GB or more recommended** (MySQL ~400 MB + JVM ~600 MB). With 1 GB set
+* RAM: **2 GB or more recommended** (PostgreSQL ~150 MB + JVM ~600 MB). With 1 GB set
   `BACKEND_MEM_LIMIT=512m` and add swap.
 * A DNS `A` record for the API domain (for example `api.example.com`) pointing to the server IP.
   Caddy requests the HTTPS certificate by itself, but only once the DNS record resolves to the server.
@@ -50,7 +50,7 @@ The first build takes several minutes (it downloads the Maven dependencies).
 Check it:
 
 ```bash
-docker compose -f docker-compose.prod.yml ps          # mysql, backend: healthy; caddy: running
+docker compose -f docker-compose.prod.yml ps          # postgres, backend: healthy; caddy: running
 docker compose -f docker-compose.prod.yml logs backend --tail 20   # "Started AcompanameBackendApplication"
 curl https://<API_DOMAIN>/api/v1/roles                # 200 with the roles
 curl -i https://<API_DOMAIN>/actuator/health          # must be 404 (not published)
@@ -80,9 +80,9 @@ alters tables). Whoever changes an entity also updates `docs/sql/schema-completo
 ## Backups
 
 ```bash
-sh deploy/backup-mysql.sh                     # creates backups/acompaname-YYYY-MM-DD-HHMM.sql.gz
+sh deploy/backup-postgres.sh                  # creates backups/acompaname-YYYY-MM-DD-HHMM.sql.gz
 crontab -e                                    # every night at 03:30:
-30 3 * * * sh /home/<user>/acompaname-backend/deploy/backup-mysql.sh >> /home/<user>/backup.log 2>&1
+30 3 * * * sh /home/<user>/acompaname-backend/deploy/backup-postgres.sh >> /home/<user>/backup.log 2>&1
 ```
 
 * Backups contain personal data: the folder is `700`, files are `600`, and `backups/` is git-ignored.
@@ -90,17 +90,18 @@ crontab -e                                    # every night at 03:30:
   backups stored on it are lost too.
 * Accounts deleted from the app (anonymised) can still exist in backups until they expire (14 days).
 
-Restore (the dump contains `DROP TABLE IF EXISTS` + `CREATE TABLE` + the data, so it replaces the tables):
+Restore into an **empty** database (the dump has `CREATE TABLE` + the data and no `DROP`, so it fails instead of overwriting
+if the tables already exist; to replace a database, drop and recreate it first):
 
 ```bash
 docker compose -f docker-compose.prod.yml stop backend
-gunzip -c backups/acompaname-<date>.sql.gz | docker compose -f docker-compose.prod.yml exec -T mysql \
-  sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"'
+gunzip -c backups/acompaname-<date>.sql.gz | docker compose -f docker-compose.prod.yml exec -T postgres \
+  sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 docker compose -f docker-compose.prod.yml start backend
 ```
 
 To rehearse it without touching real data, restore into a throw-away database
-(`CREATE DATABASE restaurada;` and use it instead of `"$MYSQL_DATABASE"`) and run `SHOW TABLES`.
+(`createdb -U "$POSTGRES_USER" restaurada` and use it instead of `"$POSTGRES_DB"`) and count the tables with `\dt`.
 Try a restore once before you need it.
 
 ## Pending decisions and tasks

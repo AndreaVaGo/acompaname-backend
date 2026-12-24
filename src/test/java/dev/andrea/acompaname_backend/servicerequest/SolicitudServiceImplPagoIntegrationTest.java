@@ -27,15 +27,15 @@ import dev.andrea.acompaname_backend.payment.PagoRepository;
 import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptionEstadoInvalido;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba con el servicio de verdad y un MySQL real (Testcontainers), sin mocks,
+// Prueba con el servicio de verdad y un PostgreSQL real (Testcontainers), sin mocks,
 // que el pago de una solicitud se genera al completarla y no antes.
 @DataJpaTest
 @Import(SolicitudServiceImpl.class)
 // En la beta los pagos están apagados por defecto; aquí se activan para probar que se crean
 @TestPropertySource(properties = "pagos.activos=true")
-public class SolicitudServiceImplPagoIntegrationTest extends ContenedorMySqlRepositorios {
+public class SolicitudServiceImplPagoIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private SolicitudServiceImpl service;

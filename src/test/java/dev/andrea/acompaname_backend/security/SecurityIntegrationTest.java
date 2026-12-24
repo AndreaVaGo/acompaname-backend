@@ -13,10 +13,11 @@ import org.springframework.security.test.context.support.WithAnonymousUser;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class SecurityIntegrationTest {
+public class SecurityIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;

@@ -15,7 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
 // La aplicación completa con los mismos ajustes de errores que el perfil de producción:
 // ninguna respuesta de error debe enseñar trazas, nombres de clases ni mensajes internos.
@@ -27,7 +27,7 @@ import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
         "server.error.whitelabel.enabled=false",
         "rate-limit.max-requests=1000" })
 @AutoConfigureMockMvc
-public class ErroresProduccionIntegrationTest extends ContenedorMySqlAplicacion {
+public class ErroresProduccionIntegrationTest extends ContenedorPostgresAplicacion {
 
     @Autowired
     private MockMvc mockMvc;

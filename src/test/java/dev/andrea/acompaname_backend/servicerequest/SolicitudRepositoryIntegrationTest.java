@@ -24,12 +24,12 @@ import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorEntity;
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba las consultas de SolicitudRepository contra un MySQL real (Testcontainers),
+// Prueba las consultas de SolicitudRepository contra un PostgreSQL real (Testcontainers),
 // porque un test con mocks no puede comprobar un filtro que hace la base de datos.
 @DataJpaTest
-public class SolicitudRepositoryIntegrationTest extends ContenedorMySqlRepositorios {
+public class SolicitudRepositoryIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private SolicitudRepository repository;

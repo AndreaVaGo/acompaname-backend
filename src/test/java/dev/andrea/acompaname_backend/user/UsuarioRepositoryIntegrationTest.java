@@ -10,10 +10,10 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
 @DataJpaTest
-public class UsuarioRepositoryIntegrationTest extends ContenedorMySqlRepositorios {
+public class UsuarioRepositoryIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private UsuarioRepository repository;

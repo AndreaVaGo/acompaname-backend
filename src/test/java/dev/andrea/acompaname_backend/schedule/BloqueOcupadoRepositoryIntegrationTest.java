@@ -15,13 +15,13 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorEntity;
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// Prueba contra un MySQL real que cada persona cuidadora solo ve sus bloques y en orden.
+// Prueba contra un PostgreSQL real que cada persona cuidadora solo ve sus bloques y en orden.
 @DataJpaTest
-public class BloqueOcupadoRepositoryIntegrationTest extends ContenedorMySqlRepositorios {
+public class BloqueOcupadoRepositoryIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private BloqueOcupadoRepository repository;

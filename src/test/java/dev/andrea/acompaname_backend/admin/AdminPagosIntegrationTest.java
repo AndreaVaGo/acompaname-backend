@@ -26,12 +26,12 @@ import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudRepository;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba contra un MySQL real (Testcontainers) las consultas de la lista de pagos del administrador
+// Prueba contra un PostgreSQL real (Testcontainers) las consultas de la lista de pagos del administrador
 // y el servicio que calcula el resumen con esos datos.
 @DataJpaTest
-public class AdminPagosIntegrationTest extends ContenedorMySqlRepositorios {
+public class AdminPagosIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private UsuarioRepository usuarioRepository;

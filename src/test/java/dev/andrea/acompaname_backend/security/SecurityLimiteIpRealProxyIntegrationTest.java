@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Value;
 
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 
 // Detrás de un proxy de confianza (en el test, la propia máquina: 127.0.0.1), la aplicación lee la IP
 // real de la cabecera X-Forwarded-For. Así dos personas con IP distinta tienen contadores distintos.
@@ -20,7 +20,7 @@ import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
         "server.forward-headers-strategy=native",
         "rate-limit.max-requests=2",
         "rate-limit.window-seconds=30" })
-public class SecurityLimiteIpRealProxyIntegrationTest extends ContenedorMySqlAplicacion {
+public class SecurityLimiteIpRealProxyIntegrationTest extends ContenedorPostgresAplicacion {
 
     // Puerto aleatorio que Spring asigna al servidor del test
     @Value("${local.server.port}")

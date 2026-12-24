@@ -1,17 +1,16 @@
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: acompaname-mysql
+  postgres:
+    image: postgres:16-alpine
+    container_name: acompaname-postgres
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
-      MYSQL_DATABASE: ${DB_NAME:-acompaname_db}
-      MYSQL_USER: ${DB_USER:-acompaname_user}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-acompaname_pass}
+      POSTGRES_DB: ${DB_NAME:-acompaname_db}
+      POSTGRES_USER: ${DB_USER:-acompaname_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-acompaname_pass}
     ports:
-      - "${DB_PORT:-3306}:3306"
+      - "${DB_PORT:-5432}:5432"
     volumes:
-      - acompaname_data:/var/lib/mysql
+      - acompaname_pgdata:/var/lib/postgresql/data
 
   # Servidor de correo de pruebas: recibe los correos de la app y los enseña en http://localhost:8025
   # sin mandar nada de verdad. Para usarlo hay que arrancar el back con MAIL_ENABLED=true
@@ -24,4 +23,4 @@ services:
       - "8025:8025"
 
 volumes:
-  acompaname_data:
+  acompaname_pgdata:

@@ -44,7 +44,7 @@ public class PerfilCuidadorEntity {
     private UsuarioEntity usuario;
 
     // Foto de perfil guardada como texto (puede estar vacía)
-    @Column(columnDefinition = "LONGTEXT")
+    @Column(columnDefinition = "TEXT")
     private String foto;
 
     // Tipo de cuidado que ofrece: hospitalario, domicilio o ambos (si es null se trata como ambos)

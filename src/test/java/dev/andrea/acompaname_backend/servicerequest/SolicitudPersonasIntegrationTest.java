@@ -15,13 +15,13 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorEntity;
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 
-// Prueba contra un MySQL real que las personas a cuidar se guardan en su tabla, en orden, y se borran con la solicitud
+// Prueba contra un PostgreSQL real que las personas a cuidar se guardan en su tabla, en orden, y se borran con la solicitud
 @DataJpaTest
-public class SolicitudPersonasIntegrationTest extends ContenedorMySqlRepositorios {
+public class SolicitudPersonasIntegrationTest extends ContenedorPostgresRepositorios {
 
     @Autowired
     private SolicitudRepository repository;

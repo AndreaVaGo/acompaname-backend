@@ -21,15 +21,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlRepositorios;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresRepositorios;
 
-// Prueba contra un MySQL real que el administrador se crea al arrancar la aplicación.
+// Prueba contra un PostgreSQL real que el administrador se crea al arrancar la aplicación.
 // Al arrancar no hay una transacción abierta, por eso el test tampoco abre una (NOT_SUPPORTED).
 @DataJpaTest
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 @Import(AdminInitializer.class)
 @TestPropertySource(properties = { "admin.email=admin@test.com", "admin.password=clave12345" })
-public class AdminInitializerIntegrationTest extends ContenedorMySqlRepositorios {
+public class AdminInitializerIntegrationTest extends ContenedorPostgresRepositorios {
 
     @TestConfiguration
     static class Configuracion {
