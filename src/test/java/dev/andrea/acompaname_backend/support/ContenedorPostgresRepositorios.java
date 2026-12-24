@@ -8,7 +8,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 // Ahora el contenedor se arranca UNA sola vez y lo comparten todas las clases que extienden de esta.
 // No se para a mano: Testcontainers lo apaga solo cuando acaba la ejecución de los tests.
 // Estos tests dejan la base limpia porque cada test se deshace al terminar (rollback).
-public abstract class ContenedorMySqlRepositorios {
+public abstract class ContenedorPostgresRepositorios {
 
     @ServiceConnection
     protected static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16")
