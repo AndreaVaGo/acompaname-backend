@@ -26,16 +26,16 @@ import dev.andrea.acompaname_backend.auth.LoginDTORequest;
 import dev.andrea.acompaname_backend.mail.ServicioDeCorreo;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
-import dev.andrea.acompaname_backend.support.ContenedorMySqlAplicacion;
+import dev.andrea.acompaname_backend.support.ContenedorPostgresAplicacion;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import tools.jackson.databind.ObjectMapper;
 
-// El recorrido completo con la aplicación y un MySQL de verdad: pedir el enlace, leer el token
+// El recorrido completo con la aplicación y un PostgreSQL de verdad: pedir el enlace, leer el token
 // del correo, poner la contraseña nueva y entrar con ella. Solo el envío del correo es falso.
 @SpringBootTest(properties = "rate-limit.max-requests=1000")
 @AutoConfigureMockMvc
-public class RecuperacionPasswordIntegrationTest extends ContenedorMySqlAplicacion {
+public class RecuperacionPasswordIntegrationTest extends ContenedorPostgresAplicacion {
 
     private static final String EMAIL = "ana.recuperar@test.com";
     private static final String PASSWORD_VIEJA = "Vieja1234!";
