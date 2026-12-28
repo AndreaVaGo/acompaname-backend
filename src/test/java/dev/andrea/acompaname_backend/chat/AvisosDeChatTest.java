@@ -92,7 +92,7 @@ public class AvisosDeChatTest {
         avisos.avisarMensajeNuevo(solicitud, ana);
 
         String[] enviado = correoEnviado();
-        assertThat(enviado[1], is(equalTo("Tienes un mensaje nuevo en Acompáñame")));
+        assertThat(enviado[1], is(equalTo("Tienes un mensaje nuevo en Xuntinos")));
         assertThat(enviado[2], containsString(URL_FRONT + "/chat/10"));
         assertThat(enviado[2], containsString("15/12/2026"));
     }
