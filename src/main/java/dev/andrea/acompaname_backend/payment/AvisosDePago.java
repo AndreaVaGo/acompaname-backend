@@ -17,7 +17,7 @@ import dev.andrea.acompaname_backend.user.UsuarioEntity;
 public class AvisosDePago {
 
     private static final Logger log = LoggerFactory.getLogger(AvisosDePago.class);
-    private static final String FIRMA = "El equipo de Acompáñame";
+    private static final String FIRMA = "El equipo de Xuntinos";
 
     private final ServicioDeCorreo correo;
     private final String urlDelFront;
@@ -37,7 +37,7 @@ public class AvisosDePago {
                     + "Puedes ver tus servicios en tu historial:\n"
                     + urlDelFront + "/historial\n\n"
                     + FIRMA;
-            correo.enviar(cuidador.getEmail(), "Has recibido un pago en Acompáñame", texto);
+            correo.enviar(cuidador.getEmail(), "Has recibido un pago en Xuntinos", texto);
         } catch (Exception e) {
             log.warn("No se pudo enviar el aviso de pago recibido (pago {})", pago.getId(), e);
         }
