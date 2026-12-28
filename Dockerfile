@@ -1,4 +1,4 @@
-# Imagen del back de Acompáñame (Spring Boot). Se construye en dos fases:
+# Imagen del back de Xuntinos (Spring Boot). Se construye en dos fases:
 # 1) se compila con Maven y 2) se copia solo el .jar a una imagen pequeña que solo tiene Java.
 # Así la imagen final no lleva Maven, ni el código fuente, ni las dependencias de compilación.
 
