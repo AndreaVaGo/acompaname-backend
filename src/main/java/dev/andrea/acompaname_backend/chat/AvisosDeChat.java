@@ -19,7 +19,7 @@ public class AvisosDeChat {
 
     private static final Logger log = LoggerFactory.getLogger(AvisosDeChat.class);
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final String FIRMA = "El equipo de Acompáñame";
+    private static final String FIRMA = "El equipo de Xuntinos";
 
     private final ServicioDeCorreo correo;
     private final String urlDelFront;
@@ -40,7 +40,7 @@ public class AvisosDeChat {
                     + urlDelFront + "/chat/" + solicitud.getId() + "\n\n"
                     + "Si te escribe más veces, no te avisaremos de nuevo hasta que leas este mensaje.\n\n"
                     + FIRMA;
-            correo.enviar(destinatario.getEmail(), "Tienes un mensaje nuevo en Acompáñame", texto);
+            correo.enviar(destinatario.getEmail(), "Tienes un mensaje nuevo en Xuntinos", texto);
         } catch (Exception e) {
             log.warn("No se pudo enviar el aviso de mensaje nuevo (solicitud {})", solicitud.getId(), e);
         }
