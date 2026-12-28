@@ -18,7 +18,7 @@ import dev.andrea.acompaname_backend.user.UsuarioRepository;
 @Service
 public class DosPasosServiceImpl implements DosPasosService {
 
-    private static final String ASUNTO = "Tu código para entrar en Acompáñame";
+    private static final String ASUNTO = "Tu código para entrar en Xuntinos";
 
     // SecureRandom es el generador de números al azar preparado para seguridad (Random no vale)
     private static final SecureRandom ALEATORIO = new SecureRandom();
@@ -133,9 +133,9 @@ public class DosPasosServiceImpl implements DosPasosService {
 
     private String construirTexto(String nombre, String codigo) {
         return "Hola " + nombre + ",\n\n"
-                + "Tu código para entrar en Acompáñame es: " + codigo + "\n\n"
+                + "Tu código para entrar en Xuntinos es: " + codigo + "\n\n"
                 + "Caduca en " + minutosDeValidez + " minutos y solo se puede usar una vez.\n\n"
                 + "Si no has sido tú quien ha intentado entrar, cambia tu contraseña.\n\n"
-                + "El equipo de Acompáñame";
+                + "El equipo de Xuntinos";
     }
 }

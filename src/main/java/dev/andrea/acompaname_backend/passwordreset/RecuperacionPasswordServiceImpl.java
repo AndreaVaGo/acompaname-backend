@@ -21,7 +21,7 @@ public class RecuperacionPasswordServiceImpl implements RecuperacionPasswordServ
 
     private static final Logger log = LoggerFactory.getLogger(RecuperacionPasswordServiceImpl.class);
 
-    private static final String ASUNTO = "Recupera tu contraseña de Acompáñame";
+    private static final String ASUNTO = "Recupera tu contraseña de Xuntinos";
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordResetTokenRepository tokenRepository;
@@ -110,6 +110,6 @@ public class RecuperacionPasswordServiceImpl implements RecuperacionPasswordServ
                 + "Pulsa en este enlace para elegir una nueva (caduca en " + minutosDeValidez + " minutos):\n\n"
                 + enlace + "\n\n"
                 + "Si no has sido tú, ignora este correo: tu contraseña no cambiará.\n\n"
-                + "El equipo de Acompáñame";
+                + "El equipo de Xuntinos";
     }
 }

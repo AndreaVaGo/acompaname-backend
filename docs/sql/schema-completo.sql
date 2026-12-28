@@ -1,4 +1,4 @@
--- Esquema COMPLETO de la base de datos de Acompáñame (PostgreSQL 16), solo estructura, sin datos.
+-- Esquema COMPLETO de la base de datos de Xuntinos (PostgreSQL 16), solo estructura, sin datos.
 --
 -- Para qué: producción arranca con ddl-auto=validate, es decir, Hibernate NO crea ni cambia tablas:
 -- solo comprueba que coinciden con el código. Con este script se deja una base de datos VACÍA lista.
