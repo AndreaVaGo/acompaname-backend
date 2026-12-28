@@ -1,4 +1,4 @@
-# Despliegue de PRODUCCIÓN de Acompáñame: PostgreSQL + back (Spring Boot) + Caddy (HTTPS).
+# Despliegue de PRODUCCIÓN de Xuntinos: PostgreSQL + back (Spring Boot) + Caddy (HTTPS).
 # Guía completa: docs/deployment.md
 #
 # Uso (en el servidor):

@@ -1,6 +1,6 @@
 # Deployment guide (back end)
 
-How to run the Acompáñame back end on a server with Docker Compose.
+How to run the Xuntinos back end on a server with Docker Compose.
 
 ```
 Internet ──► Caddy (80/443, HTTPS) ──► back (Spring Boot, :8080)  ──► PostgreSQL (:5432)

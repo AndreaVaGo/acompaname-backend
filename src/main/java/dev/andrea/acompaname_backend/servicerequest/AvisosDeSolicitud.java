@@ -22,7 +22,7 @@ public class AvisosDeSolicitud {
 
     private static final Logger log = LoggerFactory.getLogger(AvisosDeSolicitud.class);
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final String FIRMA = "El equipo de Acompáñame";
+    private static final String FIRMA = "El equipo de Xuntinos";
 
     private final ServicioDeCorreo correo;
     private final String urlDelFront;
@@ -42,7 +42,7 @@ public class AvisosDeSolicitud {
                     + "Entra para verla y decidir si la aceptas:\n"
                     + urlDelFront + "/solicitudes-cuidador\n\n"
                     + FIRMA;
-            correo.enviar(cuidador.getEmail(), "Tienes una solicitud nueva en Acompáñame", texto);
+            correo.enviar(cuidador.getEmail(), "Tienes una solicitud nueva en Xuntinos", texto);
         } catch (Exception e) {
             log.warn("No se pudo enviar el aviso de solicitud nueva (solicitud {})", solicitud.getId(), e);
         }

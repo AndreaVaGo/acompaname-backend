@@ -73,7 +73,7 @@ public class AvisosDeSolicitudTest {
 
         String[] enviado = correoEnviado();
         assertThat(enviado[0], is(equalTo("pepe@test.com")));
-        assertThat(enviado[1], is(equalTo("Tienes una solicitud nueva en Acompáñame")));
+        assertThat(enviado[1], is(equalTo("Tienes una solicitud nueva en Xuntinos")));
         assertThat(enviado[2], containsString("Hola Pepe"));
         assertThat(enviado[2], containsString("Ana te ha enviado una solicitud de cuidado (Acompañamiento)"));
     }
