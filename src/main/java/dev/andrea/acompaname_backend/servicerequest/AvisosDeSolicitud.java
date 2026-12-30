@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import dev.andrea.acompaname_backend.demo.SeparacionDemo;
 import dev.andrea.acompaname_backend.mail.ServicioDeCorreo;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 
@@ -35,6 +36,10 @@ public class AvisosDeSolicitud {
     // Al cuidador: ha llegado una solicitud nueva
     public void avisarSolicitudNueva(SolicitudEntity solicitud) {
         try {
+            // Las cuentas de la demostración no reciben ni mandan correos (ACOM-314)
+            if (SeparacionDemo.algunaEsDemo(solicitud.getFamilia(), solicitud.getCuidador().getUsuario())) {
+                return;
+            }
             UsuarioEntity cuidador = solicitud.getCuidador().getUsuario();
             String texto = "Hola " + cuidador.getNombre() + ",\n\n"
                     + solicitud.getFamilia().getNombre() + " te ha enviado una solicitud de cuidado"
@@ -51,6 +56,10 @@ public class AvisosDeSolicitud {
     // A la familia: la persona cuidadora ha aceptado su solicitud
     public void avisarSolicitudAceptada(SolicitudEntity solicitud) {
         try {
+            // Las cuentas de la demostración no reciben ni mandan correos (ACOM-314)
+            if (SeparacionDemo.algunaEsDemo(solicitud.getFamilia(), solicitud.getCuidador().getUsuario())) {
+                return;
+            }
             UsuarioEntity familia = solicitud.getFamilia();
             String texto = "Hola " + familia.getNombre() + ",\n\n"
                     + "¡Buenas noticias! " + solicitud.getCuidador().getUsuario().getNombre()
@@ -67,6 +76,10 @@ public class AvisosDeSolicitud {
     // A la familia: la persona cuidadora no ha podido aceptar su solicitud
     public void avisarSolicitudRechazada(SolicitudEntity solicitud) {
         try {
+            // Las cuentas de la demostración no reciben ni mandan correos (ACOM-314)
+            if (SeparacionDemo.algunaEsDemo(solicitud.getFamilia(), solicitud.getCuidador().getUsuario())) {
+                return;
+            }
             UsuarioEntity familia = solicitud.getFamilia();
             String texto = "Hola " + familia.getNombre() + ",\n\n"
                     + solicitud.getCuidador().getUsuario().getNombre()
@@ -84,6 +97,10 @@ public class AvisosDeSolicitud {
     // A la familia: el servicio ya está completado y tiene un pago pendiente
     public void avisarServicioCompletado(SolicitudEntity solicitud, BigDecimal importe) {
         try {
+            // Las cuentas de la demostración no reciben ni mandan correos (ACOM-314)
+            if (SeparacionDemo.algunaEsDemo(solicitud.getFamilia(), solicitud.getCuidador().getUsuario())) {
+                return;
+            }
             UsuarioEntity familia = solicitud.getFamilia();
             String texto = "Hola " + familia.getNombre() + ",\n\n"
                     + solicitud.getCuidador().getUsuario().getNombre()

@@ -16,6 +16,7 @@ import dev.andrea.acompaname_backend.caregiverprofile.dtos.PerfilCuidadorDTOResp
 import dev.andrea.acompaname_backend.caregiverprofile.exceptions.PerfilCuidadorExceptionAccesoDenegado;
 import dev.andrea.acompaname_backend.caregiverprofile.exceptions.PerfilCuidadorExceptionNotFound;
 import dev.andrea.acompaname_backend.caregiverprofile.mappers.PerfilCuidadorMapper;
+import dev.andrea.acompaname_backend.demo.SeparacionDemo;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionNotFound;
@@ -44,6 +45,15 @@ public class PerfilCuidadorServiceImpl implements PerfilCuidadorService {
     @Value("${pagos.activos:false}")
     public void setPagosActivos(boolean pagosActivos) {
         this.pagosActivos = pagosActivos;
+    }
+
+    // Sin sesión (visita anónima) cuenta como persona real
+    private boolean quienMiraEsDemo() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null) {
+            return false;
+        }
+        return usuarioRepository.findByEmail(auth.getName()).map(UsuarioEntity::isEsDemo).orElse(false);
     }
 
     private PerfilCuidadorEntity findEntityById(Long id) {
@@ -81,7 +91,14 @@ public class PerfilCuidadorServiceImpl implements PerfilCuidadorService {
     // una para los perfiles (con su usuario) y otra para las valoraciones de todos
     @Override
     public List<PerfilCuidadorDTOResponse> getEntities() {
-        List<PerfilCuidadorEntity> perfiles = repository.findAllConUsuario();
+        List<PerfilCuidadorEntity> perfiles = new ArrayList<>();
+        // Quien mira solo ve perfiles de su mismo "mundo": las cuentas demo no se ven desde fuera ni al revés
+        boolean miraDesdeLaDemo = quienMiraEsDemo();
+        for (PerfilCuidadorEntity perfil : repository.findAllConUsuario()) {
+            if (perfil.getUsuario().isEsDemo() == miraDesdeLaDemo) {
+                perfiles.add(perfil);
+            }
+        }
 
         // Guardamos cada fila del resumen según el id del cuidador para encontrarla rápido
         Map<Long, Object[]> resumenes = new HashMap<>();
@@ -107,6 +124,9 @@ public class PerfilCuidadorServiceImpl implements PerfilCuidadorService {
     @Override
     public PerfilCuidadorDTOResponse getById(Long id) {
         PerfilCuidadorEntity perfil = findEntityById(id);
+        if (perfil.getUsuario().isEsDemo() != quienMiraEsDemo()) {
+            throw new PerfilCuidadorExceptionNotFound("Perfil de cuidador no encontrado. Id " + id + " no existe.");
+        }
         Double media = redondearMedia(valoracionRepository.mediaPorCuidador(perfil.getId()));
         Long numValoraciones = valoracionRepository.countBySolicitudCuidadorId(perfil.getId());
         // Perfil público: la foto va como dirección, no como imagen dentro de la respuesta

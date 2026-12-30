@@ -39,6 +39,7 @@ import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptio
 import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptionSinConsentimiento;
 import dev.andrea.acompaname_backend.servicerequest.exceptions.SolicitudExceptionSolapamiento;
 import dev.andrea.acompaname_backend.servicerequest.mappers.SolicitudMapper;
+import dev.andrea.acompaname_backend.demo.SeparacionDemo;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 import dev.andrea.acompaname_backend.user.UsuarioRepository;
 import dev.andrea.acompaname_backend.user.exceptions.UsuarioExceptionNotFound;
@@ -251,6 +252,11 @@ public class SolicitudServiceImpl implements SolicitudService {
         // Una persona con los dos roles no puede contratarse a sí misma
         if (cuidador.getUsuario().getEmail().equals(familia.getEmail())) {
             throw new SolicitudExceptionAccesoDenegado("No puede solicitarse un servicio a sí misma");
+        }
+
+        // Las cuentas de la demostración solo se relacionan con otras de la demostración (ACOM-314)
+        if (SeparacionDemo.sonDeMundosDistintos(familia, cuidador.getUsuario())) {
+            throw new SolicitudExceptionAccesoDenegado("No puede solicitar un servicio a esta persona cuidadora");
         }
 
         verificarGruposAtendidos(cuidador, PersonasDeSolicitud.desdePeticion(dto));
