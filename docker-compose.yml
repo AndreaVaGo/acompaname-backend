@@ -4,8 +4,8 @@ services:
     container_name: acompaname-postgres
     restart: always
     environment:
-      POSTGRES_DB: ${DB_NAME:-acompaname_db}
-      POSTGRES_USER: ${DB_USER:-acompaname_user}
+      POSTGRES_DB: ${DB_NAME:-xuntinos_db}
+      POSTGRES_USER: ${DB_USER:-xuntinos_user}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-acompaname_pass}
     ports:
       - "${DB_PORT:-5432}:5432"
