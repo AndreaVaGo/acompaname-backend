@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import dev.andrea.acompaname_backend.demo.SeparacionDemo;
 import dev.andrea.acompaname_backend.mail.ServicioDeCorreo;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
 
@@ -30,6 +31,10 @@ public class AvisosDePago {
     // A la persona cuidadora: la familia ha pagado el servicio
     public void avisarPagoRecibido(PagoEntity pago) {
         try {
+            // Las cuentas de la demostración no reciben ni mandan correos (ACOM-314)
+            if (SeparacionDemo.algunaEsDemo(pago.getSolicitud().getFamilia(), pago.getSolicitud().getCuidador().getUsuario())) {
+                return;
+            }
             UsuarioEntity cuidador = pago.getSolicitud().getCuidador().getUsuario();
             String texto = "Hola " + cuidador.getNombre() + ",\n\n"
                     + pago.getSolicitud().getFamilia().getNombre() + " ha pagado el servicio de cuidado por un "
