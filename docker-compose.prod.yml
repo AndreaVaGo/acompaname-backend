@@ -7,14 +7,14 @@
 #
 # Solo Caddy (puertos 80 y 443) es accesible desde internet. PostgreSQL y el back viven en una red
 # interna de Docker: el puerto 5432 NO se publica.
-name: acompaname-prod
+name: xuntinos-prod
 
 services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_NAME:-acompaname_db}
+      POSTGRES_DB: ${DB_NAME:-xuntinos_db}
       POSTGRES_USER: ${DB_USER:?Define DB_USER en .env}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
       TZ: Europe/Madrid
@@ -40,7 +40,7 @@ services:
 
   backend:
     build: .
-    image: acompaname-backend:latest
+    image: xuntinos-backend:latest
     restart: unless-stopped
     depends_on:
       postgres:
@@ -50,7 +50,7 @@ services:
     environment:
       # SPRING_PROFILES_ACTIVE=prod ya viene en la imagen. Sin JPA_DDL_AUTO: queda en "validate"
       DB_HOST: postgres
-      DB_NAME: ${DB_NAME:-acompaname_db}
+      DB_NAME: ${DB_NAME:-xuntinos_db}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en .env}
