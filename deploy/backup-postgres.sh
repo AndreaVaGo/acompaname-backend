@@ -2,7 +2,7 @@
 # Copia de seguridad de la base de datos de producción: un .sql.gz con fecha en backups/.
 # Se ejecuta desde cualquier sitio:   sh deploy/backup-postgres.sh
 # Por defecto lee las variables de .env (la raíz del proyecto). Otro archivo:  ENV_FILE=.env.otro sh deploy/backup-postgres.sh
-# Cada noche con cron (3:30):         30 3 * * * sh /ruta/a/acompaname-backend/deploy/backup-postgres.sh
+# Cada noche con cron (3:30):         30 3 * * * sh /ruta/a/xuntinos-backend/deploy/backup-postgres.sh
 #
 # Las copias llevan datos personales: la carpeta backups/ es solo para quien administra el servidor
 # (permiso 700) y NO se sube a GitHub. Hay que copiarlas también FUERA del servidor
@@ -15,7 +15,7 @@ ENV_FILE="${ENV_FILE:-.env}"
 
 mkdir -p backups
 chmod 700 backups
-DESTINO="backups/acompaname-$(date +%Y-%m-%d-%H%M).sql.gz"
+DESTINO="backups/xuntinos-$(date +%Y-%m-%d-%H%M).sql.gz"
 
 # Las variables salen del propio contenedor de PostgreSQL (no hace falta leer el .env aquí).
 # pg_dump ya hace una copia coherente sin bloquear la base de datos mientras la app sigue funcionando.
@@ -32,5 +32,5 @@ if [ "$(wc -c < "$DESTINO")" -lt 1000 ]; then
 fi
 
 chmod 600 "$DESTINO"
-find backups -name 'acompaname-*.sql.gz' -mtime +"$DIAS_QUE_SE_GUARDAN" -delete
+find backups -name 'xuntinos-*.sql.gz' -mtime +"$DIAS_QUE_SE_GUARDAN" -delete
 echo "Copia creada: $DESTINO"
