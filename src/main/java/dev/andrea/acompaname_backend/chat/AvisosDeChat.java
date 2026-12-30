@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import dev.andrea.acompaname_backend.demo.SeparacionDemo;
 import dev.andrea.acompaname_backend.mail.ServicioDeCorreo;
 import dev.andrea.acompaname_backend.servicerequest.SolicitudEntity;
 import dev.andrea.acompaname_backend.user.UsuarioEntity;
@@ -32,6 +33,10 @@ public class AvisosDeChat {
     // A quien no ha escrito: "te han escrito en el chat"
     public void avisarMensajeNuevo(SolicitudEntity solicitud, UsuarioEntity emisor) {
         try {
+            // Las cuentas de la demostración no reciben ni mandan correos (ACOM-314)
+            if (SeparacionDemo.algunaEsDemo(solicitud.getFamilia(), solicitud.getCuidador().getUsuario())) {
+                return;
+            }
             UsuarioEntity destinatario = destinatarioDe(solicitud, emisor);
             String texto = "Hola " + destinatario.getNombre() + ",\n\n"
                     + emisor.getNombre() + " te ha escrito en el chat de la solicitud de cuidado para el "
