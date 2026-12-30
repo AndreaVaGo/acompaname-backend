@@ -105,4 +105,11 @@ public class PerfilesConfiguracionTest {
 
         assertThat(prod.getProperty("spring.profiles.default"), is(nullValue()));
     }
+
+    @Test
+    void testProduccionLeeElPuertoDeLaVariablePortYPorDefectoUsa8080() throws IOException {
+        Properties prod = cargar("application-prod.properties");
+
+        assertThat(prod.getProperty("server.port"), is(equalTo("${PORT:8080}")));
+    }
 }
