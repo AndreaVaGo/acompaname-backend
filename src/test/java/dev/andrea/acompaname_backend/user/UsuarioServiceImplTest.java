@@ -24,6 +24,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
+import dev.andrea.acompaname_backend.confirmacionemail.ConfirmacionEmailService;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.user.dtos.ActualizarContactoDTO;
@@ -48,11 +49,13 @@ public class UsuarioServiceImplTest {
     private AnonimizadorDeCuenta anonimizador;
     @Mock
     private ExportadorDeDatos exportador;
+    @Mock
+    private ConfirmacionEmailService confirmacionEmail;
 
     @BeforeEach
     void setUp() {
         service = new UsuarioServiceImpl(repository, roleRepository, perfilCuidadorRepository, passwordEncoder,
-                anonimizador, exportador);
+                anonimizador, exportador, confirmacionEmail);
     }
 
     private RoleEntity crearRolMock() {
@@ -104,6 +107,24 @@ public class UsuarioServiceImplTest {
 
         UsuarioDTOResponse entity = service.storeEntity(dto);
         assertThat(entity.nombre(), is(equalTo("Ana")));
+    }
+
+    @Test
+    void testStoreUsuarioCreaLaCuentaSinConfirmarYEnviaElEnlace() {
+        RoleEntity rol = crearRolMock();
+        when(roleRepository.findById(1L)).thenReturn(Optional.of(rol));
+        when(passwordEncoder.encode("12345678")).thenReturn("encriptada123");
+        UsuarioDTORequest dto = new UsuarioDTORequest("Ana", "ana@test.com", "600555666", "12345678", Set.of(1L));
+        UsuarioEntity guardado = new UsuarioEntity(1L, dto.nombre(), dto.email(), dto.telefono(), "encriptada123",
+                Set.of(rol));
+        when(repository.save(Mockito.any(UsuarioEntity.class))).thenReturn(guardado);
+
+        service.storeEntity(dto);
+
+        org.mockito.ArgumentCaptor<UsuarioEntity> captor = org.mockito.ArgumentCaptor.forClass(UsuarioEntity.class);
+        Mockito.verify(repository).save(captor.capture());
+        assertThat(captor.getValue().isEmailVerificado(), is(false));
+        Mockito.verify(confirmacionEmail).enviarEnlace(guardado);
     }
 
     @Test

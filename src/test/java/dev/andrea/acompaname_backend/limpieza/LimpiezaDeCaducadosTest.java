@@ -13,6 +13,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import dev.andrea.acompaname_backend.auth.CodigoLoginRepository;
+import dev.andrea.acompaname_backend.confirmacionemail.ConfirmacionEmailTokenRepository;
 import dev.andrea.acompaname_backend.passwordreset.PasswordResetTokenRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -24,23 +25,27 @@ public class LimpiezaDeCaducadosTest {
     private PasswordResetTokenRepository tokenRepository;
     @Mock
     private CodigoLoginRepository codigoLoginRepository;
+    @Mock
+    private ConfirmacionEmailTokenRepository confirmacionRepository;
 
     private LimpiezaDeCaducados limpieza;
 
     @BeforeEach
     void setUp() {
-        limpieza = new LimpiezaDeCaducados(tokenRepository, codigoLoginRepository);
+        limpieza = new LimpiezaDeCaducados(tokenRepository, codigoLoginRepository, confirmacionRepository);
     }
 
     @Test
     void limpiarBorraLosTokensYLosCodigosCaducadosAEsaHora() {
         when(tokenRepository.borrarCaducados(AHORA)).thenReturn(3);
         when(codigoLoginRepository.borrarCaducados(AHORA)).thenReturn(2);
+        when(confirmacionRepository.borrarCaducados(AHORA)).thenReturn(1);
 
         limpieza.limpiar(AHORA);
 
         verify(tokenRepository).borrarCaducados(AHORA);
         verify(codigoLoginRepository).borrarCaducados(AHORA);
+        verify(confirmacionRepository).borrarCaducados(AHORA);
     }
 
     @Test
@@ -49,7 +54,8 @@ public class LimpiezaDeCaducadosTest {
 
         verify(tokenRepository).borrarCaducados(AHORA);
         verify(codigoLoginRepository).borrarCaducados(AHORA);
-        verifyNoMoreInteractions(tokenRepository, codigoLoginRepository);
+        verify(confirmacionRepository).borrarCaducados(AHORA);
+        verifyNoMoreInteractions(tokenRepository, codigoLoginRepository, confirmacionRepository);
     }
 
     @Test
