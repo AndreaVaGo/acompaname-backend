@@ -28,6 +28,10 @@ public class AuthController {
 
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
 
+    // Lo que se responde (con un 403) cuando la contraseña es correcta pero el correo aún no está confirmado.
+    // El front lo reconoce por este texto para enseñar el botón de "Reenviar el correo"
+    static final String EMAIL_NO_VERIFICADO = "EMAIL_NO_VERIFICADO";
+
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final LimitadorDePeticiones limitador;
@@ -77,6 +81,12 @@ public class AuthController {
 
         SecurityUser securityUser = (SecurityUser) auth.getPrincipal();
         UsuarioEntity usuario = securityUser.getUsuario();
+
+        // Se comprueba DESPUÉS de la contraseña: así solo lo sabe quien conoce la contraseña de esa cuenta
+        // y nadie puede averiguar qué correos están registrados (ACOM-266)
+        if (!usuario.isEmailVerificado()) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(EMAIL_NO_VERIFICADO);
+        }
 
         // Si tiene el segundo paso activado, todavía no se le da el token: se le manda un código por correo
         // y se responde 202 con el "desafío" que tendrá que enviar a /login/verificar junto con el código
