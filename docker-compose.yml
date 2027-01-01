@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: acompaname-postgres
+    container_name: xuntinos-postgres
     restart: always
     environment:
       POSTGRES_DB: ${DB_NAME:-xuntinos_db}
@@ -16,7 +16,7 @@ services:
   # sin mandar nada de verdad. Para usarlo hay que arrancar el back con MAIL_ENABLED=true
   mailhog:
     image: mailhog/mailhog:v1.0.1
-    container_name: acompaname-mailhog
+    container_name: xuntinos-mailhog
     restart: always
     ports:
       - "1025:1025"
