@@ -63,7 +63,7 @@ public class GeocodificadorNominatim implements Geocodificador {
     @Autowired
     public GeocodificadorNominatim(
             @Value("${geocoding.url:https://nominatim.openstreetmap.org}") String urlBase,
-            @Value("${geocoding.user-agent:Acompaname-Bootcamp/1.0 (proyecto educativo)}") String agente) {
+            @Value("${geocoding.user-agent:Xuntinos/1.0 (proyecto personal)}") String agente) {
         this(crearCliente(), urlBase, agente, 1100, ESPERA_MAXIMA_MS, ENFRIAMIENTO_TRAS_FALLO_MS, MAXIMO_EN_MEMORIA);
     }
 

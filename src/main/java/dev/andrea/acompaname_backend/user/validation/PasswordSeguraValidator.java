@@ -28,7 +28,7 @@ public class PasswordSeguraValidator implements ConstraintValidator<PasswordSegu
             "welcome1!", "welcome123!", "letmein1!", "iloveyou1!", "monkey123!",
             "dragon123!", "football1!", "contraseña1!", "contraseña12!", "contraseña123!",
             "contraseña1234!", "clave123!", "clave1234!", "clave12345!", "hola1234!",
-            "hola12345!", "bienvenido1!", "bienvenido123!", "acompaname1!", "acompaname123!",
+            "hola12345!", "bienvenido1!", "bienvenido123!", "acompaname1!", "acompaname123!", "xuntinos1!", "xuntinos123!",
             "acompañame1!", "acompañame123!", "12345678a!", "1q2w3e4r!", "1qaz2wsx!"));
 
     @Override

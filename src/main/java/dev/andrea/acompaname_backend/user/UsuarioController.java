@@ -87,7 +87,7 @@ public class UsuarioController {
     public ResponseEntity<MisDatosDTO> exportarDatos(@PathVariable Long id) {
         MisDatosDTO datos = service.exportarDatos(id);
         return ResponseEntity.ok()
-                .header("Content-Disposition", "attachment; filename=\"mis-datos-acompaname.json\"")
+                .header("Content-Disposition", "attachment; filename=\"mis-datos-xuntinos.json\"")
                 .body(datos);
     }
 
