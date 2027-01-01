@@ -25,6 +25,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorEntity;
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
+import dev.andrea.acompaname_backend.confirmacionemail.ConfirmacionEmailService;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.user.dtos.ActualizarContactoDTO;
@@ -53,6 +54,8 @@ public class UsuarioServiceImplErroresTest {
     private AnonimizadorDeCuenta anonimizador;
     @Mock
     private ExportadorDeDatos exportador;
+    @Mock
+    private ConfirmacionEmailService confirmacionEmail;
 
     private UsuarioServiceImpl service;
     private SecurityContext contextoOriginal;
@@ -63,7 +66,7 @@ public class UsuarioServiceImplErroresTest {
         contextoOriginal = SecurityContextHolder.getContext();
         SecurityContextHolder.setContext(SecurityContextHolder.createEmptyContext());
         service = new UsuarioServiceImpl(repository, roleRepository, perfilCuidadorRepository, passwordEncoder,
-                anonimizador, exportador);
+                anonimizador, exportador, confirmacionEmail);
     }
 
     @AfterEach
