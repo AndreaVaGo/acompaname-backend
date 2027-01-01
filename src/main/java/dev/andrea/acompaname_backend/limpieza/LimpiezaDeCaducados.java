@@ -8,6 +8,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import dev.andrea.acompaname_backend.auth.CodigoLoginRepository;
+import dev.andrea.acompaname_backend.confirmacionemail.ConfirmacionEmailTokenRepository;
 import dev.andrea.acompaname_backend.passwordreset.PasswordResetTokenRepository;
 
 // Los enlaces de "Olvidé mi contraseña" y los códigos del inicio de sesión en dos pasos caducan,
@@ -20,11 +21,13 @@ public class LimpiezaDeCaducados {
 
     private final PasswordResetTokenRepository tokenRepository;
     private final CodigoLoginRepository codigoLoginRepository;
+    private final ConfirmacionEmailTokenRepository confirmacionRepository;
 
     public LimpiezaDeCaducados(PasswordResetTokenRepository tokenRepository,
-            CodigoLoginRepository codigoLoginRepository) {
+            CodigoLoginRepository codigoLoginRepository, ConfirmacionEmailTokenRepository confirmacionRepository) {
         this.tokenRepository = tokenRepository;
         this.codigoLoginRepository = codigoLoginRepository;
+        this.confirmacionRepository = confirmacionRepository;
     }
 
     // Por defecto, cada noche a las 03:30. Se puede cambiar con la variable LIMPIEZA_CRON
@@ -38,6 +41,8 @@ public class LimpiezaDeCaducados {
     void limpiar(LocalDateTime ahora) {
         int tokens = tokenRepository.borrarCaducados(ahora);
         int codigos = codigoLoginRepository.borrarCaducados(ahora);
-        log.info("Limpieza de caducados: {} enlaces de recuperación y {} códigos de acceso borrados", tokens, codigos);
+        int confirmaciones = confirmacionRepository.borrarCaducados(ahora);
+        log.info("Limpieza de caducados: {} enlaces de recuperación, {} códigos de acceso y {} enlaces de confirmación borrados",
+                tokens, codigos, confirmaciones);
     }
 }
