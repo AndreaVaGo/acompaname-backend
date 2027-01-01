@@ -22,6 +22,7 @@ import dev.andrea.acompaname_backend.payment.exceptions.PagoExceptionNotFound;
 import dev.andrea.acompaname_backend.caregiverprofile.exceptions.PerfilCuidadorExceptionAccesoDenegado;
 import dev.andrea.acompaname_backend.caregiverprofile.exceptions.PerfilCuidadorExceptionFotoInvalida;
 import dev.andrea.acompaname_backend.caregiverprofile.exceptions.PerfilCuidadorExceptionNotFound;
+import dev.andrea.acompaname_backend.confirmacionemail.TokenConfirmacionInvalidoException;
 import dev.andrea.acompaname_backend.passwordreset.TokenRecuperacionInvalidoException;
 import dev.andrea.acompaname_backend.auth.CodigoInvalidoException;
 import dev.andrea.acompaname_backend.auth.DosPasosException;
@@ -242,6 +243,12 @@ public class GlobalExceptionHandler {
     // El enlace de recuperar la contraseña no existe, ya se usó o ha caducado
     @ExceptionHandler(TokenRecuperacionInvalidoException.class)
     public ResponseEntity<String> handleTokenRecuperacionInvalido(TokenRecuperacionInvalidoException exception) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception.getMessage());
+    }
+
+    // El enlace de confirmar el correo no existe, ya se usó o ha caducado
+    @ExceptionHandler(TokenConfirmacionInvalidoException.class)
+    public ResponseEntity<String> handleTokenConfirmacionInvalido(TokenConfirmacionInvalidoException exception) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception.getMessage());
     }
 
