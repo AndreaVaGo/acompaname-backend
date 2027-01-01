@@ -296,7 +296,7 @@ public class UsuarioControllerTest {
 
         assertThat(response.getStatus(), is(equalTo(200)));
         assertThat(response.getHeader("Content-Disposition"),
-                is(equalTo("attachment; filename=\"mis-datos-acompaname.json\"")));
+                is(equalTo("attachment; filename=\"mis-datos-xuntinos.json\"")));
         Mockito.verify(service).exportarDatos(1L);
     }
 
