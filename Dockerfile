@@ -19,9 +19,9 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
 # La aplicación no se ejecuta como administrador del contenedor
-RUN addgroup -S acompaname && adduser -S acompaname -G acompaname
-COPY --from=compilar --chown=acompaname:acompaname /app/target/*.jar app.jar
-USER acompaname
+RUN addgroup -S xuntinos && adduser -S xuntinos -G xuntinos
+COPY --from=compilar --chown=xuntinos:xuntinos /app/target/*.jar app.jar
+USER xuntinos
 
 # La imagen arranca SIEMPRE con el perfil de producción: no tiene claves por defecto y, si falta
 # alguna variable de entorno (DB_USER, DB_PASSWORD, JWT_SECRET...), la aplicación no arranca.

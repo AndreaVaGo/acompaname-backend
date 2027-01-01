@@ -11,7 +11,7 @@ Final project of the Full Stack Web Development bootcamp (850 h) at **Factoría 
 ![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1) ![Docker](https://img.shields.io/badge/Docker-compose-2496ED) ![Tests](https://img.shields.io/badge/tests-1277-success)
 
 > [!TIP]
-> 📚 **Full documentation is in the [project wiki](https://github.com/AndreaVaGo/acompaname-backend/wiki).** This README has what you need to understand, run and test the back end; the details (architecture, data model, endpoints, security, tests, diagrams and decisions) are in the wiki.
+> 📚 **Full documentation is in the [project wiki](https://github.com/AndreaVaGo/xuntinos-backend/wiki).** This README has what you need to understand, run and test the back end; the details (architecture, data model, endpoints, security, tests, diagrams and decisions) are in the wiki.
 
 ---
 
@@ -96,15 +96,15 @@ Final project of the Full Stack Web Development bootcamp (850 h) at **Factoría 
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/AndreaVaGo/acompaname-backend.git
-cd acompaname-backend
+git clone https://github.com/AndreaVaGo/xuntinos-backend.git
+cd xuntinos-backend
 ```
 
 2. **Start the database**
 ```bash
 docker compose up -d
 ```
-This creates a PostgreSQL container (`acompaname-postgres`) with the database `acompaname_db` on port `5432`.
+This creates a PostgreSQL container (`xuntinos-postgres`) with the database `acompaname_db` on port `5432`.
 
 3. **Run the application**
 ```bash
@@ -208,7 +208,7 @@ A classic **layered architecture** (`Controller` → `Service` → `Repository` 
 HTTP client → Controller (validates the input DTO) → Service (business rules) → Repository (Spring Data JPA) → Entity (tables)
 ```
 
-👉 Package structure and patterns: [Architecture and patterns](https://github.com/AndreaVaGo/acompaname-backend/wiki/Arquitectura-y-patrones). Entity-relationship and class diagrams: [Data model](https://github.com/AndreaVaGo/acompaname-backend/wiki/Modelo-de-datos).
+👉 Package structure and patterns: [Architecture and patterns](https://github.com/AndreaVaGo/xuntinos-backend/wiki/Arquitectura-y-patrones). Entity-relationship and class diagrams: [Data model](https://github.com/AndreaVaGo/xuntinos-backend/wiki/Modelo-de-datos).
 
 ---
 
@@ -252,7 +252,7 @@ The administrator **observes and moderates**: they block accounts and delete rev
 
 Typical errors: `400` (invalid data or CAPTCHA), `401` (bad credentials or blocked account), `403` (resource of another user or wrong role), `404`, `409` (state change not allowed, overlap, duplicates) and `429` (too many attempts).
 
-👉 Every endpoint with method, access level and a request example: [API endpoints](https://github.com/AndreaVaGo/acompaname-backend/wiki/Endpoints-de-la-API).
+👉 Every endpoint with method, access level and a request example: [API endpoints](https://github.com/AndreaVaGo/xuntinos-backend/wiki/Endpoints-de-la-API).
 
 ---
 
@@ -271,7 +271,7 @@ Typical errors: `400` (invalid data or CAPTCHA), `401` (bad credentials or block
 - 🖼️ **Photos** are validated by size and by real image type, not by file name.
 - 🧯 **Errors:** the production profile never exposes messages, stack traces or SQL.
 
-👉 More detail: [Security](https://github.com/AndreaVaGo/acompaname-backend/wiki/Seguridad).
+👉 More detail: [Security](https://github.com/AndreaVaGo/xuntinos-backend/wiki/Seguridad).
 
 ---
 
@@ -307,7 +307,7 @@ Coverage is measured with **JaCoCo**: 98 % of instructions and 95 % of branches 
 ![Back-end test results](docs/screenshots/tests-backend.png)
 ![Back-end test coverage](docs/screenshots/cobertura-backend.png)
 
-👉 What each group of tests checks, including edge cases: [Testing](https://github.com/AndreaVaGo/acompaname-backend/wiki/Testing).
+👉 What each group of tests checks, including edge cases: [Testing](https://github.com/AndreaVaGo/xuntinos-backend/wiki/Testing).
 
 ---
 
@@ -361,7 +361,7 @@ The design went from sketches to wireframes, mockups and a prototype, for mobile
 - ✅ **Real-PostgreSQL integration tests (Testcontainers)** for what mocks cannot catch, such as Hibernate session problems at startup.
 - ✅ **Administrator created from environment variables**, with no credentials in the code or the repository.
 
-👉 All decisions with their reasons: [Decisions and roadmap](https://github.com/AndreaVaGo/acompaname-backend/wiki/Decisiones-y-roadmap).
+👉 All decisions with their reasons: [Decisions and roadmap](https://github.com/AndreaVaGo/xuntinos-backend/wiki/Decisiones-y-roadmap).
 
 ---
 
@@ -398,9 +398,9 @@ The design went from sketches to wireframes, mockups and a prototype, for mobile
 
 | Resource | Link |
 |---|---|
-| 🍃 Back-end repository | [github.com/AndreaVaGo/acompaname-backend](https://github.com/AndreaVaGo/acompaname-backend) |
-| 🖥️ Front-end repository | [github.com/AndreaVaGo/acompaname-frontend](https://github.com/AndreaVaGo/acompaname-frontend) |
-| 📚 Wiki | [github.com/AndreaVaGo/acompaname-backend/wiki](https://github.com/AndreaVaGo/acompaname-backend/wiki) |
+| 🍃 Back-end repository | [github.com/AndreaVaGo/xuntinos-backend](https://github.com/AndreaVaGo/xuntinos-backend) |
+| 🖥️ Front-end repository | [github.com/AndreaVaGo/xuntinos-frontend](https://github.com/AndreaVaGo/xuntinos-frontend) |
+| 📚 Wiki | [github.com/AndreaVaGo/xuntinos-backend/wiki](https://github.com/AndreaVaGo/xuntinos-backend/wiki) |
 | 🎤 Presentation | [docs/presentacion.pdf](docs/presentacion.pdf) |
 | 📊 JIRA board | https://saludosalamanecer-1780468848301.atlassian.net/jira/software/projects/ACOM/boards/34/timeline?rangeMode=MONTHS |
 | 🎨 Figma design | https://www.figma.com/design/iNrrCJOe6CkQXTxhGzK7rj/Acomp%C3%A1%C3%B1ame |
