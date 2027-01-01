@@ -53,6 +53,9 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/" + endpoint + "/demo/sesion").permitAll()
                         .requestMatchers(HttpMethod.POST, "/" + endpoint + "/olvide-password").permitAll()
                         .requestMatchers(HttpMethod.POST, "/" + endpoint + "/restablecer-password").permitAll()
+                        // Confirmar el correo con el enlace recibido y pedir otro enlace (ACOM-266): sin sesión
+                        .requestMatchers(HttpMethod.POST, "/" + endpoint + "/confirmar-email").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/" + endpoint + "/reenviar-confirmacion").permitAll()
                         // Qué cuidadores tienen algo verificado: solo "sí/no", se ve sin iniciar sesión
                         .requestMatchers(HttpMethod.GET, "/" + endpoint + "/verificaciones/publicas").permitAll()
                         // Enviar pruebas y ver las propias es solo de las personas cuidadoras

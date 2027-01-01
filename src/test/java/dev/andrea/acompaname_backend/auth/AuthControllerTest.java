@@ -98,6 +98,28 @@ public class AuthControllerTest {
     }
 
     @Test
+    void testLoginConElCorreoSinConfirmarDa403YNoDaToken() throws Exception {
+        simularLoginCorrecto(6L, "nueva@test.com", "FAMILIA");
+        // Vuelve a simular el login, ahora con una cuenta que aún no ha confirmado el correo
+        RoleEntity rol = new RoleEntity();
+        rol.setId(1L);
+        rol.setName("FAMILIA");
+        UsuarioEntity sinConfirmar = new UsuarioEntity(6L, "Nueva", "nueva@test.com", "600111222", "1234",
+                Set.of(rol));
+        sinConfirmar.setEmailVerificado(false);
+        SecurityUser securityUser = new SecurityUser(sinConfirmar);
+        Mockito.when(authenticationManager.authenticate(ArgumentMatchers.any(Authentication.class)))
+                .thenReturn(new UsernamePasswordAuthenticationToken(securityUser, null,
+                        securityUser.getAuthorities()));
+
+        MockHttpServletResponse response = hacerLogin("nueva@test.com", "1234");
+
+        assertThat(response.getStatus(), is(equalTo(403)));
+        assertThat(response.getContentAsString(), is(equalTo("EMAIL_NO_VERIFICADO")));
+        Mockito.verify(jwtService, Mockito.never()).crearToken(ArgumentMatchers.any());
+    }
+
+    @Test
     void testLoginDeUnCuidadorDevuelveSuRol() throws Exception {
         simularLoginCorrecto(8L, "pepe@test.com", "CUIDADOR");
 

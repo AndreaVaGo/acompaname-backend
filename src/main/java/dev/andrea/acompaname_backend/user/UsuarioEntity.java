@@ -78,6 +78,13 @@ public class UsuarioEntity {
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean esDemo = false;
 
+    // Si es false, la persona todavía no ha confirmado que el correo es suyo (ACOM-266) y no puede iniciar sesión.
+    // Solo el registro crea cuentas con false; el resto (administrador, demostración, datos de ejemplo) nacen
+    // confirmadas. El "default true" deja confirmadas las cuentas que ya existían en la base de datos
+    @Builder.Default
+    @Column(nullable = false, columnDefinition = "boolean default true")
+    private boolean emailVerificado = true;
+
     // Cierra todas las sesiones abiertas: los tokens emitidos hasta este momento dejan de valer.
     // Los tokens llevan la hora en segundos, así que se compara también en segundos
     public void cerrarSesiones() {
@@ -104,6 +111,15 @@ public class UsuarioEntity {
         if (email != null) {
             email = email.trim().toLowerCase(Locale.ROOT);
         }
+    }
+
+    // Constructor sin emailVerificado (queda true: correo confirmado), para no romper el código que ya existía
+    public UsuarioEntity(Long id, String nombre, String email, String telefono, String password,
+            Set<RoleEntity> roles, boolean activo, boolean dosPasos, LocalDateTime fechaAlta,
+            Instant sesionesValidasDesde, LocalDateTime fechaAceptacionTerminos, String versionTerminos,
+            boolean esDemo) {
+        this(id, nombre, email, telefono, password, roles, activo, dosPasos, fechaAlta, sesionesValidasDesde,
+                fechaAceptacionTerminos, versionTerminos, esDemo, true);
     }
 
     // Constructor sin esDemo (queda false: cuenta normal), para no romper el código que ya existía

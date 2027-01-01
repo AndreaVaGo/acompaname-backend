@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorEntity;
 import dev.andrea.acompaname_backend.caregiverprofile.PerfilCuidadorRepository;
+import dev.andrea.acompaname_backend.confirmacionemail.ConfirmacionEmailService;
 import dev.andrea.acompaname_backend.role.RoleEntity;
 import dev.andrea.acompaname_backend.role.RoleRepository;
 import dev.andrea.acompaname_backend.user.dtos.ActualizarContactoDTO;
@@ -37,16 +38,19 @@ public class UsuarioServiceImpl implements UsuarioService {
     private final PasswordEncoder passwordEncoder;
     private final AnonimizadorDeCuenta anonimizador;
     private final ExportadorDeDatos exportador;
+    private final ConfirmacionEmailService confirmacionEmail;
 
     public UsuarioServiceImpl(UsuarioRepository repository, RoleRepository roleRepository,
             PerfilCuidadorRepository perfilCuidadorRepository, PasswordEncoder passwordEncoder,
-            AnonimizadorDeCuenta anonimizador, ExportadorDeDatos exportador) {
+            AnonimizadorDeCuenta anonimizador, ExportadorDeDatos exportador,
+            ConfirmacionEmailService confirmacionEmail) {
         this.repository = repository;
         this.roleRepository = roleRepository;
         this.perfilCuidadorRepository = perfilCuidadorRepository;
         this.passwordEncoder = passwordEncoder;
         this.anonimizador = anonimizador;
         this.exportador = exportador;
+        this.confirmacionEmail = confirmacionEmail;
     }
 
     private UsuarioEntity findEntityById(Long id) {
@@ -104,6 +108,8 @@ public class UsuarioServiceImpl implements UsuarioService {
         }
         UsuarioEntity usuarioToSave = UsuarioMapper.toEntity(dto, roles);
         usuarioToSave.setPassword(passwordEncoder.encode(dto.password()));
+        // La cuenta nace sin confirmar: no podrá iniciar sesión hasta pulsar el enlace que llega al correo (ACOM-266)
+        usuarioToSave.setEmailVerificado(false);
         UsuarioEntity usuarioSaved;
         try {
             usuarioSaved = repository.save(usuarioToSave);
@@ -127,6 +133,8 @@ public class UsuarioServiceImpl implements UsuarioService {
                     .build();
             perfilCuidadorRepository.save(perfilNuevo);
         }
+
+        confirmacionEmail.enviarEnlace(usuarioSaved);
 
         return UsuarioMapper.toDTO(usuarioSaved);
     }
