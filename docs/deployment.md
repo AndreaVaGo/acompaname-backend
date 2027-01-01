@@ -35,8 +35,8 @@ The front end is deployed separately (Cloudflare Pages) and talks to `https://<A
 ## First deployment
 
 ```bash
-git clone https://github.com/AndreaVaGo/acompaname-backend.git
-cd acompaname-backend
+git clone https://github.com/AndreaVaGo/xuntinos-backend.git
+cd xuntinos-backend
 
 cp .env.prod.example .env
 nano .env                      # fill in EVERY value (see comments in the file)
@@ -80,9 +80,9 @@ alters tables). Whoever changes an entity also updates `docs/sql/schema-completo
 ## Backups
 
 ```bash
-sh deploy/backup-postgres.sh                  # creates backups/acompaname-YYYY-MM-DD-HHMM.sql.gz
+sh deploy/backup-postgres.sh                  # creates backups/xuntinos-YYYY-MM-DD-HHMM.sql.gz
 crontab -e                                    # every night at 03:30:
-30 3 * * * sh /home/<user>/acompaname-backend/deploy/backup-postgres.sh >> /home/<user>/backup.log 2>&1
+30 3 * * * sh /home/<user>/xuntinos-backend/deploy/backup-postgres.sh >> /home/<user>/backup.log 2>&1
 ```
 
 * Backups contain personal data: the folder is `700`, files are `600`, and `backups/` is git-ignored.
@@ -95,7 +95,7 @@ if the tables already exist; to replace a database, drop and recreate it first):
 
 ```bash
 docker compose -f docker-compose.prod.yml stop backend
-gunzip -c backups/acompaname-<date>.sql.gz | docker compose -f docker-compose.prod.yml exec -T postgres \
+gunzip -c backups/xuntinos-<date>.sql.gz | docker compose -f docker-compose.prod.yml exec -T postgres \
   sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 docker compose -f docker-compose.prod.yml start backend
 ```
