@@ -78,7 +78,7 @@ public class PerfilesConfiguracionTest {
         Properties prod = cargar("application-prod.properties");
 
         assertThat(prod.getProperty("spring.datasource.url"),
-                is(equalTo("jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME:xuntinos_db}")));
+                is(equalTo("jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME:xuntinos_db}${DB_PARAMS:}")));
         assertThat(prod.getProperty("cors.allowed-origins"), is(equalTo("${CORS_ORIGINS}")));
     }
 
